@@ -1,0 +1,32 @@
+{
+  "q": "Figma",
+  "role": "engineering",
+  "source": "local",
+  "provider": "local",
+  "groups": [
+    {
+      "role": "engineering",
+      "query": "Figma API rate limits developer documentation",
+      "results": [
+        {
+          "url": "https://developers.figma.com/docs/rest-api/rate-limits/",
+          "title": "REST API rate limits",
+          "snippet": "Check rate tiers, seat requirements and response headers for throttled requests.",
+          "company": "Figma"
+        },
+        {
+          "url": "https://developers.figma.com/docs/rest-api/authentication/",
+          "title": "REST API authentication",
+          "snippet": "Set up OAuth or a personal access token for developer integrations.",
+          "company": "Figma"
+        },
+        {
+          "url": "https://developers.figma.com/docs/rest-api/",
+          "title": "Figma REST API reference",
+          "snippet": "Learn how to access design files, comments and components programmatically.",
+          "company": "Figma"
+        }
+      ]
+    }
+  ]
+}

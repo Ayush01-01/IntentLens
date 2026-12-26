@@ -1,0 +1,32 @@
+{
+  "q": "Cloudflare",
+  "role": "sales",
+  "source": "local",
+  "provider": "local",
+  "groups": [
+    {
+      "role": "sales",
+      "query": "Cloudflare pricing plans per user billing",
+      "results": [
+        {
+          "url": "https://www.cloudflare.com/plans/",
+          "title": "Cloudflare plans and pricing",
+          "snippet": "Compare Free, Pro, Business and Enterprise plans for websites.",
+          "company": "Cloudflare"
+        },
+        {
+          "url": "https://www.cloudflare.com/plans/pro/",
+          "title": "Pro plan overview",
+          "snippet": "Check pricing and included features for professional websites.",
+          "company": "Cloudflare"
+        },
+        {
+          "url": "https://www.cloudflare.com/plans/business/",
+          "title": "Business plan overview",
+          "snippet": "Review plan costs, support and service guarantees.",
+          "company": "Cloudflare"
+        }
+      ]
+    }
+  ]
+}

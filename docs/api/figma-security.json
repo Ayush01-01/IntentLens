@@ -1,0 +1,32 @@
+{
+  "q": "Figma",
+  "role": "security",
+  "source": "local",
+  "provider": "local",
+  "groups": [
+    {
+      "role": "security",
+      "query": "Figma security incident disclosures trust compliance",
+      "results": [
+        {
+          "url": "https://compliance.figma.com/",
+          "title": "Figma Trust Center",
+          "snippet": "Access security documentation, compliance reports and certifications.",
+          "company": "Figma"
+        },
+        {
+          "url": "https://www.figma.com/security/",
+          "title": "Security at Figma",
+          "snippet": "Explore controls for shared files, account access and organization data.",
+          "company": "Figma"
+        },
+        {
+          "url": "https://www.figma.com/legal/privacy/",
+          "title": "Privacy policy",
+          "snippet": "Review how Figma processes, stores and shares personal information.",
+          "company": "Figma"
+        }
+      ]
+    }
+  ]
+}

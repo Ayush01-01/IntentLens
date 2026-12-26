@@ -1,0 +1,80 @@
+{
+  "q": "Dropbox",
+  "role": "all",
+  "source": "local",
+  "provider": "local",
+  "groups": [
+    {
+      "role": "sales",
+      "query": "Dropbox pricing plans per user billing",
+      "results": [
+        {
+          "url": "https://www.dropbox.com/plans",
+          "title": "Dropbox plans and pricing",
+          "snippet": "Compare storage, costs and features across individual and team subscriptions.",
+          "company": "Dropbox"
+        },
+        {
+          "url": "https://www.dropbox.com/enterprise",
+          "title": "Dropbox Enterprise",
+          "snippet": "Contact sales for an enterprise plan that fits your organization.",
+          "company": "Dropbox"
+        },
+        {
+          "url": "https://www.dropbox.com/business",
+          "title": "Dropbox for business",
+          "snippet": "Compare professional and business plans for teams.",
+          "company": "Dropbox"
+        }
+      ]
+    },
+    {
+      "role": "security",
+      "query": "Dropbox security incident disclosures trust compliance",
+      "results": [
+        {
+          "url": "https://sign.dropbox.com/blog/a-recent-security-incident-involving-dropbox-sign",
+          "title": "Dropbox Sign security incident",
+          "snippet": "Read the incident notice and response from Dropbox Sign.",
+          "company": "Dropbox"
+        },
+        {
+          "url": "https://www.dropbox.com/business/trust/compliance",
+          "title": "Compliance resources",
+          "snippet": "Review certifications and compliance information for business accounts.",
+          "company": "Dropbox"
+        },
+        {
+          "url": "https://www.dropbox.com/security",
+          "title": "File storage security",
+          "snippet": "Learn how Dropbox protects stored data and shared files.",
+          "company": "Dropbox"
+        }
+      ]
+    },
+    {
+      "role": "engineering",
+      "query": "Dropbox API rate limits developer documentation",
+      "results": [
+        {
+          "url": "https://developers.dropbox.com/dbx-performance-guide",
+          "title": "API rate limits and performance",
+          "snippet": "Plan request throughput and handle throttling in file sync applications.",
+          "company": "Dropbox"
+        },
+        {
+          "url": "https://www.dropbox.com/developers/documentation/http/documentation",
+          "title": "HTTP API reference",
+          "snippet": "Explore endpoints and parameters for files, accounts and shared folders.",
+          "company": "Dropbox"
+        },
+        {
+          "url": "https://developers.dropbox.com/oauth-guide",
+          "title": "OAuth authentication guide",
+          "snippet": "Authorize Dropbox apps and work with tokens and scopes.",
+          "company": "Dropbox"
+        }
+      ]
+    }
+  ]
+}

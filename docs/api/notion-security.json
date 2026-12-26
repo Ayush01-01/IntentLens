@@ -1,0 +1,32 @@
+{
+  "q": "Notion",
+  "role": "security",
+  "source": "local",
+  "provider": "local",
+  "groups": [
+    {
+      "role": "security",
+      "query": "Notion security incident disclosures trust compliance",
+      "results": [
+        {
+          "url": "https://www.notion.com/security/advisories/security-incident-involving-a-third-party-ai-vendor",
+          "title": "Third-party security incident",
+          "snippet": "Review Notion’s advisory about the Fireworks AI incident and its customer notifications.",
+          "company": "Notion"
+        },
+        {
+          "url": "https://www.notion.com/security",
+          "title": "Security and privacy at Notion",
+          "snippet": "Read about workspace permissions, encryption and data protection practices.",
+          "company": "Notion"
+        },
+        {
+          "url": "https://trust.notion.com/controls",
+          "title": "Trust Center controls",
+          "snippet": "Explore compliance certifications, SOC 2 audits and organizational controls.",
+          "company": "Notion"
+        }
+      ]
+    }
+  ]
+}

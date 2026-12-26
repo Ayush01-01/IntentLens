@@ -1,0 +1,32 @@
+{
+  "q": "Cloudflare",
+  "role": "security",
+  "source": "local",
+  "provider": "local",
+  "groups": [
+    {
+      "role": "security",
+      "query": "Cloudflare security incident disclosures trust compliance",
+      "results": [
+        {
+          "url": "https://blog.cloudflare.com/thanksgiving-2023-security-incident/",
+          "title": "Thanksgiving 2023 security incident",
+          "snippet": "Read Cloudflare’s post-incident analysis and response timeline.",
+          "company": "Cloudflare"
+        },
+        {
+          "url": "https://www.cloudflare.com/trust-hub/compliance-resources/",
+          "title": "Compliance resources",
+          "snippet": "Find audit reports and certifications for the services you use.",
+          "company": "Cloudflare"
+        },
+        {
+          "url": "https://www.cloudflare.com/trust-hub/",
+          "title": "Cloudflare Trust Hub",
+          "snippet": "Explore security, transparency and data privacy practices.",
+          "company": "Cloudflare"
+        }
+      ]
+    }
+  ]
+}

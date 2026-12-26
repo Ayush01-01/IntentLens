@@ -1,0 +1,32 @@
+{
+  "q": "Linear",
+  "role": "sales",
+  "source": "local",
+  "provider": "local",
+  "groups": [
+    {
+      "role": "sales",
+      "query": "Linear pricing plans per user billing",
+      "results": [
+        {
+          "url": "https://linear.app/pricing",
+          "title": "Linear pricing and plans",
+          "snippet": "Compare per-member costs and features across workspace tiers.",
+          "company": "Linear"
+        },
+        {
+          "url": "https://linear.app/docs/billing-and-plans",
+          "title": "Billing and subscriptions",
+          "snippet": "Learn about paid seats, workspace upgrades and invoice management.",
+          "company": "Linear"
+        },
+        {
+          "url": "https://linear.app/enterprise",
+          "title": "Linear Enterprise",
+          "snippet": "Review enterprise capabilities and request a sales conversation.",
+          "company": "Linear"
+        }
+      ]
+    }
+  ]
+}

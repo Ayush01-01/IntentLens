@@ -1,0 +1,32 @@
+{
+  "q": "Linear",
+  "role": "security",
+  "source": "local",
+  "provider": "local",
+  "groups": [
+    {
+      "role": "security",
+      "query": "Linear security incident disclosures trust compliance",
+      "results": [
+        {
+          "url": "https://trust.linear.app/updates",
+          "title": "Security incident updates",
+          "snippet": "Read Linear’s trust updates, including its response to supplier incidents.",
+          "company": "Linear"
+        },
+        {
+          "url": "https://linear.app/security",
+          "title": "Security and compliance",
+          "snippet": "Check platform protections, audits and certifications.",
+          "company": "Linear"
+        },
+        {
+          "url": "https://linear.app/docs/security",
+          "title": "Workspace security controls",
+          "snippet": "Review workspace settings, identity management and administrative safeguards.",
+          "company": "Linear"
+        }
+      ]
+    }
+  ]
+}

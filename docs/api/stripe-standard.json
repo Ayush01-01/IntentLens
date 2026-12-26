@@ -1,0 +1,32 @@
+{
+  "q": "Stripe",
+  "role": "standard",
+  "source": "local",
+  "provider": "local",
+  "groups": [
+    {
+      "role": "standard",
+      "query": "Stripe",
+      "results": [
+        {
+          "url": "https://stripe.com/",
+          "title": "Stripe",
+          "snippet": "Explore payment infrastructure for online and in-person businesses.",
+          "company": "Stripe"
+        },
+        {
+          "url": "https://stripe.com/about",
+          "title": "About Stripe",
+          "snippet": "Learn about the company’s work on internet commerce.",
+          "company": "Stripe"
+        },
+        {
+          "url": "https://stripe.com/payments",
+          "title": "Stripe Payments",
+          "snippet": "Review available payment methods and checkout options.",
+          "company": "Stripe"
+        }
+      ]
+    }
+  ]
+}

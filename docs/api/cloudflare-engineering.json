@@ -1,0 +1,32 @@
+{
+  "q": "Cloudflare",
+  "role": "engineering",
+  "source": "local",
+  "provider": "local",
+  "groups": [
+    {
+      "role": "engineering",
+      "query": "Cloudflare API rate limits developer documentation",
+      "results": [
+        {
+          "url": "https://developers.cloudflare.com/fundamentals/api/reference/limits/",
+          "title": "API rate limits",
+          "snippet": "Check request thresholds, endpoint exceptions and retry headers.",
+          "company": "Cloudflare"
+        },
+        {
+          "url": "https://developers.cloudflare.com/fundamentals/api/get-started/create-token/",
+          "title": "API token authentication",
+          "snippet": "Create a scoped token for an application or integration.",
+          "company": "Cloudflare"
+        },
+        {
+          "url": "https://developers.cloudflare.com/api/",
+          "title": "Cloudflare API reference",
+          "snippet": "Browse resources and operations for managing accounts and zones.",
+          "company": "Cloudflare"
+        }
+      ]
+    }
+  ]
+}

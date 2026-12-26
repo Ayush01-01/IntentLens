@@ -1,0 +1,80 @@
+{
+  "q": "Slack",
+  "role": "all",
+  "source": "local",
+  "provider": "local",
+  "groups": [
+    {
+      "role": "sales",
+      "query": "Slack pricing plans per user billing",
+      "results": [
+        {
+          "url": "https://slack.com/pricing",
+          "title": "Slack pricing and plans",
+          "snippet": "Compare per-user pricing and features across Free, Pro, Business+ and Enterprise plans.",
+          "company": "Slack"
+        },
+        {
+          "url": "https://slack.com/pricing/paid-vs-free",
+          "title": "Free vs. paid plans",
+          "snippet": "See how message history, app integrations and support differ across tiers.",
+          "company": "Slack"
+        },
+        {
+          "url": "https://slack.com/help/articles/218915077-Slacks-Fair-Billing-Policy",
+          "title": "Fair billing policy",
+          "snippet": "Learn how active members, new seats and prorated credits affect your bill.",
+          "company": "Slack"
+        }
+      ]
+    },
+    {
+      "role": "security",
+      "query": "Slack security incident disclosures trust compliance",
+      "results": [
+        {
+          "url": "https://slack.com/blog/news/slack-security-update",
+          "title": "Slack security incident report",
+          "snippet": "Read Slack’s account of the December 2022 incident and the steps taken in response.",
+          "company": "Slack"
+        },
+        {
+          "url": "https://slack.com/trust/compliance",
+          "title": "Compliance certifications",
+          "snippet": "Review SOC 2 reports, ISO certifications and industry-specific compliance resources.",
+          "company": "Slack"
+        },
+        {
+          "url": "https://slack.com/trust/security",
+          "title": "Enterprise security at Slack",
+          "snippet": "Explore encryption, access controls and safeguards for workspace data.",
+          "company": "Slack"
+        }
+      ]
+    },
+    {
+      "role": "engineering",
+      "query": "Slack API rate limits developer documentation",
+      "results": [
+        {
+          "url": "https://docs.slack.dev/apis/web-api/rate-limits/",
+          "title": "Web API rate limits",
+          "snippet": "Check request limits by method, rate tiers and guidance for handling HTTP 429 responses.",
+          "company": "Slack"
+        },
+        {
+          "url": "https://docs.slack.dev/apis/web-api/",
+          "title": "Slack Web API reference",
+          "snippet": "Explore HTTP methods for sending messages and managing channels and users.",
+          "company": "Slack"
+        },
+        {
+          "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+          "title": "OAuth 2.0 authentication",
+          "snippet": "Follow the authorization flow to install a Slack app and obtain access tokens.",
+          "company": "Slack"
+        }
+      ]
+    }
+  ]
+}

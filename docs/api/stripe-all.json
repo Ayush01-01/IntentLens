@@ -1,0 +1,80 @@
+{
+  "q": "Stripe",
+  "role": "all",
+  "source": "local",
+  "provider": "local",
+  "groups": [
+    {
+      "role": "sales",
+      "query": "Stripe pricing plans per user billing",
+      "results": [
+        {
+          "url": "https://stripe.com/billing/pricing",
+          "title": "Subscription billing pricing",
+          "snippet": "Explore billing fees and options for managing recurring revenue.",
+          "company": "Stripe"
+        },
+        {
+          "url": "https://stripe.com/pricing",
+          "title": "Stripe pricing and fees",
+          "snippet": "Compare transaction fees, payment methods and custom pricing options.",
+          "company": "Stripe"
+        },
+        {
+          "url": "https://stripe.com/connect/pricing",
+          "title": "Connect platform pricing",
+          "snippet": "Compare account and payout fees for platforms and marketplaces.",
+          "company": "Stripe"
+        }
+      ]
+    },
+    {
+      "role": "security",
+      "query": "Stripe security incident disclosures trust compliance",
+      "results": [
+        {
+          "url": "https://docs.stripe.com/security",
+          "title": "Security at Stripe",
+          "snippet": "Review data protection, encryption and infrastructure security for payment processing.",
+          "company": "Stripe"
+        },
+        {
+          "url": "https://stripe.com/guides/pci-compliance",
+          "title": "PCI DSS compliance guide",
+          "snippet": "Understand payment card security requirements and how they affect merchants.",
+          "company": "Stripe"
+        },
+        {
+          "url": "https://stripe.com/legal/privacy-center",
+          "title": "Stripe Privacy Center",
+          "snippet": "Explore privacy policies and how Stripe handles personal data.",
+          "company": "Stripe"
+        }
+      ]
+    },
+    {
+      "role": "engineering",
+      "query": "Stripe API rate limits developer documentation",
+      "results": [
+        {
+          "url": "https://docs.stripe.com/rate-limits",
+          "title": "API rate limits",
+          "snippet": "Check global and endpoint limits, concurrency caps and recommended retry behavior.",
+          "company": "Stripe"
+        },
+        {
+          "url": "https://docs.stripe.com/api",
+          "title": "Stripe API reference",
+          "snippet": "Browse resources, parameters and code examples for payment integrations.",
+          "company": "Stripe"
+        },
+        {
+          "url": "https://docs.stripe.com/keys",
+          "title": "Managing API keys",
+          "snippet": "Use test and live keys, set restrictions and rotate credentials.",
+          "company": "Stripe"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "q": "Notion",
+  "role": "engineering",
+  "source": "local",
+  "provider": "local",
+  "groups": [
+    {
+      "role": "engineering",
+      "query": "Notion API rate limits developer documentation",
+      "results": [
+        {
+          "url": "https://developers.notion.com/reference/request-limits",
+          "title": "API request limits",
+          "snippet": "Check rate limits per connection, workspace quotas and payload size restrictions.",
+          "company": "Notion"
+        },
+        {
+          "url": "https://developers.notion.com/reference/intro",
+          "title": "Notion API reference",
+          "snippet": "Learn about pages, blocks, databases and the conventions of Notion’s API.",
+          "company": "Notion"
+        },
+        {
+          "url": "https://developers.notion.com/docs/authorization",
+          "title": "Integration authorization",
+          "snippet": "Connect an integration, manage permissions and implement the OAuth flow.",
+          "company": "Notion"
+        }
+      ]
+    }
+  ]
+}

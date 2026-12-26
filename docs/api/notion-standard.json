@@ -1,0 +1,32 @@
+{
+  "q": "Notion",
+  "role": "standard",
+  "source": "local",
+  "provider": "local",
+  "groups": [
+    {
+      "role": "standard",
+      "query": "Notion",
+      "results": [
+        {
+          "url": "https://www.notion.com/",
+          "title": "Notion",
+          "snippet": "Explore a workspace for notes, projects, knowledge and team collaboration.",
+          "company": "Notion"
+        },
+        {
+          "url": "https://www.notion.com/about",
+          "title": "About Notion",
+          "snippet": "Read the company’s story and its approach to building software.",
+          "company": "Notion"
+        },
+        {
+          "url": "https://www.notion.com/product/notion",
+          "title": "What is Notion?",
+          "snippet": "Learn how pages, blocks and databases fit together in a workspace.",
+          "company": "Notion"
+        }
+      ]
+    }
+  ]
+}

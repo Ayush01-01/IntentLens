@@ -1,0 +1,80 @@
+{
+  "q": "Vercel",
+  "role": "all",
+  "source": "local",
+  "provider": "local",
+  "groups": [
+    {
+      "role": "sales",
+      "query": "Vercel pricing plans per user billing",
+      "results": [
+        {
+          "url": "https://vercel.com/pricing",
+          "title": "Vercel pricing and plans",
+          "snippet": "Compare Hobby, Pro and Enterprise, included usage and paid features.",
+          "company": "Vercel"
+        },
+        {
+          "url": "https://vercel.com/docs/pricing",
+          "title": "Usage and billing",
+          "snippet": "Understand how resource consumption affects project costs.",
+          "company": "Vercel"
+        },
+        {
+          "url": "https://vercel.com/enterprise",
+          "title": "Vercel Enterprise",
+          "snippet": "Explore enterprise services and request a custom sales quote.",
+          "company": "Vercel"
+        }
+      ]
+    },
+    {
+      "role": "security",
+      "query": "Vercel security incident disclosures trust compliance",
+      "results": [
+        {
+          "url": "https://vercel.com/kb/bulletin/vercel-april-2026-security-incident",
+          "title": "April 2026 security incident",
+          "snippet": "Read Vercel’s public incident bulletin, timeline and recommended actions.",
+          "company": "Vercel"
+        },
+        {
+          "url": "https://vercel.com/trust",
+          "title": "Vercel Trust Center",
+          "snippet": "Locate compliance reports and audit information.",
+          "company": "Vercel"
+        },
+        {
+          "url": "https://vercel.com/security",
+          "title": "Vercel security",
+          "snippet": "Review infrastructure protection and application security controls.",
+          "company": "Vercel"
+        }
+      ]
+    },
+    {
+      "role": "engineering",
+      "query": "Vercel API rate limits developer documentation",
+      "results": [
+        {
+          "url": "https://vercel.com/docs/limits",
+          "title": "Platform and API limits",
+          "snippet": "Review deployment constraints, request limits and other resource quotas.",
+          "company": "Vercel"
+        },
+        {
+          "url": "https://vercel.com/docs/rest-api",
+          "title": "REST API reference",
+          "snippet": "Work with projects, teams and deployments over HTTP.",
+          "company": "Vercel"
+        },
+        {
+          "url": "https://vercel.com/docs/accounts/access-tokens",
+          "title": "Access token authentication",
+          "snippet": "Create and manage tokens for authorized API requests.",
+          "company": "Vercel"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "q": "Dropbox",
+  "role": "standard",
+  "source": "local",
+  "provider": "local",
+  "groups": [
+    {
+      "role": "standard",
+      "query": "Dropbox",
+      "results": [
+        {
+          "url": "https://www.dropbox.com/",
+          "title": "Dropbox",
+          "snippet": "Discover cloud storage and file collaboration tools.",
+          "company": "Dropbox"
+        },
+        {
+          "url": "https://www.dropbox.com/about",
+          "title": "About Dropbox",
+          "snippet": "Learn about the company behind the file sharing platform.",
+          "company": "Dropbox"
+        },
+        {
+          "url": "https://www.dropbox.com/features",
+          "title": "Dropbox features",
+          "snippet": "Explore sync, sharing and collaboration features for teams.",
+          "company": "Dropbox"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "q": "Vercel",
+  "role": "security",
+  "source": "local",
+  "provider": "local",
+  "groups": [
+    {
+      "role": "security",
+      "query": "Vercel security incident disclosures trust compliance",
+      "results": [
+        {
+          "url": "https://vercel.com/kb/bulletin/vercel-april-2026-security-incident",
+          "title": "April 2026 security incident",
+          "snippet": "Read Vercel’s public incident bulletin, timeline and recommended actions.",
+          "company": "Vercel"
+        },
+        {
+          "url": "https://vercel.com/trust",
+          "title": "Vercel Trust Center",
+          "snippet": "Locate compliance reports and audit information.",
+          "company": "Vercel"
+        },
+        {
+          "url": "https://vercel.com/security",
+          "title": "Vercel security",
+          "snippet": "Review infrastructure protection and application security controls.",
+          "company": "Vercel"
+        }
+      ]
+    }
+  ]
+}

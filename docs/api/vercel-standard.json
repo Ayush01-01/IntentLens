@@ -1,0 +1,32 @@
+{
+  "q": "Vercel",
+  "role": "standard",
+  "source": "local",
+  "provider": "local",
+  "groups": [
+    {
+      "role": "standard",
+      "query": "Vercel",
+      "results": [
+        {
+          "url": "https://vercel.com/",
+          "title": "Vercel",
+          "snippet": "Discover tools for building, deploying and operating web applications.",
+          "company": "Vercel"
+        },
+        {
+          "url": "https://vercel.com/about",
+          "title": "About Vercel",
+          "snippet": "Read about the company behind the deployment platform.",
+          "company": "Vercel"
+        },
+        {
+          "url": "https://vercel.com/docs",
+          "title": "Vercel documentation",
+          "snippet": "Explore the guides for launching and managing a project.",
+          "company": "Vercel"
+        }
+      ]
+    }
+  ]
+}

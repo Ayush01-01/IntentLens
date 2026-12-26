@@ -1,0 +1,32 @@
+{
+  "q": "GitHub",
+  "role": "engineering",
+  "source": "local",
+  "provider": "local",
+  "groups": [
+    {
+      "role": "engineering",
+      "query": "GitHub API rate limits developer documentation",
+      "results": [
+        {
+          "url": "https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api",
+          "title": "REST API rate limits",
+          "snippet": "Compare primary and secondary limits for authenticated requests, apps and public access.",
+          "company": "GitHub"
+        },
+        {
+          "url": "https://docs.github.com/en/rest/authentication/authenticating-to-the-rest-api",
+          "title": "REST API authentication",
+          "snippet": "Choose an access token and authorize requests to GitHub endpoints.",
+          "company": "GitHub"
+        },
+        {
+          "url": "https://docs.github.com/en/rest",
+          "title": "GitHub REST API reference",
+          "snippet": "Browse endpoints, parameters, version headers and response examples.",
+          "company": "GitHub"
+        }
+      ]
+    }
+  ]
+}

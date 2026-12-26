@@ -1,0 +1,32 @@
+{
+  "q": "Slack",
+  "role": "standard",
+  "source": "local",
+  "provider": "local",
+  "groups": [
+    {
+      "role": "standard",
+      "query": "Slack",
+      "results": [
+        {
+          "url": "https://slack.com/",
+          "title": "Slack",
+          "snippet": "Explore the messaging platform for teams, apps and connected workspaces.",
+          "company": "Slack"
+        },
+        {
+          "url": "https://slack.com/about",
+          "title": "About Slack",
+          "snippet": "Meet the company and learn how Slack brings people and tools together.",
+          "company": "Slack"
+        },
+        {
+          "url": "https://slack.com/help/articles/115004071768-What-is-Slack",
+          "title": "What is Slack?",
+          "snippet": "Get an introduction to channels, direct messages and shared files.",
+          "company": "Slack"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "q": "Figma",
+  "role": "sales",
+  "source": "local",
+  "provider": "local",
+  "groups": [
+    {
+      "role": "sales",
+      "query": "Figma pricing plans per user billing",
+      "results": [
+        {
+          "url": "https://www.figma.com/pricing/",
+          "title": "Figma plans and pricing",
+          "snippet": "Compare plan features and seat types for designers, developers and collaborators.",
+          "company": "Figma"
+        },
+        {
+          "url": "https://www.figma.com/enterprise/",
+          "title": "Enterprise plans",
+          "snippet": "Evaluate large-team features and organization-wide administration.",
+          "company": "Figma"
+        },
+        {
+          "url": "https://www.figma.com/contact/",
+          "title": "Contact Figma sales",
+          "snippet": "Request a demo or discuss seat estimates and a custom quote.",
+          "company": "Figma"
+        }
+      ]
+    }
+  ]
+}

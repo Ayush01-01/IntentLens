@@ -1,0 +1,32 @@
+{
+  "q": "Slack",
+  "role": "engineering",
+  "source": "local",
+  "provider": "local",
+  "groups": [
+    {
+      "role": "engineering",
+      "query": "Slack API rate limits developer documentation",
+      "results": [
+        {
+          "url": "https://docs.slack.dev/apis/web-api/rate-limits/",
+          "title": "Web API rate limits",
+          "snippet": "Check request limits by method, rate tiers and guidance for handling HTTP 429 responses.",
+          "company": "Slack"
+        },
+        {
+          "url": "https://docs.slack.dev/apis/web-api/",
+          "title": "Slack Web API reference",
+          "snippet": "Explore HTTP methods for sending messages and managing channels and users.",
+          "company": "Slack"
+        },
+        {
+          "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+          "title": "OAuth 2.0 authentication",
+          "snippet": "Follow the authorization flow to install a Slack app and obtain access tokens.",
+          "company": "Slack"
+        }
+      ]
+    }
+  ]
+}

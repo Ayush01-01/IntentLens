@@ -1,0 +1,32 @@
+{
+  "q": "Asana",
+  "role": "security",
+  "source": "local",
+  "provider": "local",
+  "groups": [
+    {
+      "role": "security",
+      "query": "Asana security incident disclosures trust compliance",
+      "results": [
+        {
+          "url": "https://asana.com/terms/security-standards",
+          "title": "Data security standards",
+          "snippet": "Review contractual safeguards and procedures for responding to incidents.",
+          "company": "Asana"
+        },
+        {
+          "url": "https://asana.com/trust",
+          "title": "Trust and compliance at Asana",
+          "snippet": "Explore privacy commitments, governance and compliance programs.",
+          "company": "Asana"
+        },
+        {
+          "url": "https://trustcenter.asana.com/",
+          "title": "Asana Trust Center",
+          "snippet": "Find security documentation and reports for supplier assessments.",
+          "company": "Asana"
+        }
+      ]
+    }
+  ]
+}

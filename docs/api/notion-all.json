@@ -1,0 +1,80 @@
+{
+  "q": "Notion",
+  "role": "all",
+  "source": "local",
+  "provider": "local",
+  "groups": [
+    {
+      "role": "sales",
+      "query": "Notion pricing plans per user billing",
+      "results": [
+        {
+          "url": "https://www.notion.com/pricing",
+          "title": "Notion pricing and plans",
+          "snippet": "Compare monthly and annual per-seat pricing for individuals and teams.",
+          "company": "Notion"
+        },
+        {
+          "url": "https://www.notion.com/help/upgrade-or-downgrade-your-plan",
+          "title": "Change a Notion plan",
+          "snippet": "Check how upgrades and downgrades affect workspace features and billing.",
+          "company": "Notion"
+        },
+        {
+          "url": "https://www.notion.com/help/billing",
+          "title": "Manage workspace billing",
+          "snippet": "Find invoices, update payment details and see how paid members affect costs.",
+          "company": "Notion"
+        }
+      ]
+    },
+    {
+      "role": "security",
+      "query": "Notion security incident disclosures trust compliance",
+      "results": [
+        {
+          "url": "https://www.notion.com/security/advisories/security-incident-involving-a-third-party-ai-vendor",
+          "title": "Third-party security incident",
+          "snippet": "Review Notion’s advisory about the Fireworks AI incident and its customer notifications.",
+          "company": "Notion"
+        },
+        {
+          "url": "https://www.notion.com/security",
+          "title": "Security and privacy at Notion",
+          "snippet": "Read about workspace permissions, encryption and data protection practices.",
+          "company": "Notion"
+        },
+        {
+          "url": "https://trust.notion.com/controls",
+          "title": "Trust Center controls",
+          "snippet": "Explore compliance certifications, SOC 2 audits and organizational controls.",
+          "company": "Notion"
+        }
+      ]
+    },
+    {
+      "role": "engineering",
+      "query": "Notion API rate limits developer documentation",
+      "results": [
+        {
+          "url": "https://developers.notion.com/reference/request-limits",
+          "title": "API request limits",
+          "snippet": "Check rate limits per connection, workspace quotas and payload size restrictions.",
+          "company": "Notion"
+        },
+        {
+          "url": "https://developers.notion.com/reference/intro",
+          "title": "Notion API reference",
+          "snippet": "Learn about pages, blocks, databases and the conventions of Notion’s API.",
+          "company": "Notion"
+        },
+        {
+          "url": "https://developers.notion.com/docs/authorization",
+          "title": "Integration authorization",
+          "snippet": "Connect an integration, manage permissions and implement the OAuth flow.",
+          "company": "Notion"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "q": "Asana",
+  "role": "standard",
+  "source": "local",
+  "provider": "local",
+  "groups": [
+    {
+      "role": "standard",
+      "query": "Asana",
+      "results": [
+        {
+          "url": "https://asana.com/",
+          "title": "Asana",
+          "snippet": "Explore work management tools for coordinating tasks, projects and goals.",
+          "company": "Asana"
+        },
+        {
+          "url": "https://asana.com/company",
+          "title": "About Asana",
+          "snippet": "Learn about the company, its team and its mission.",
+          "company": "Asana"
+        },
+        {
+          "url": "https://asana.com/product",
+          "title": "Product overview",
+          "snippet": "Review project views, workflows and collaboration tools.",
+          "company": "Asana"
+        }
+      ]
+    }
+  ]
+}

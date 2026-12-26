@@ -1,0 +1,32 @@
+{
+  "q": "Notion",
+  "role": "sales",
+  "source": "local",
+  "provider": "local",
+  "groups": [
+    {
+      "role": "sales",
+      "query": "Notion pricing plans per user billing",
+      "results": [
+        {
+          "url": "https://www.notion.com/pricing",
+          "title": "Notion pricing and plans",
+          "snippet": "Compare monthly and annual per-seat pricing for individuals and teams.",
+          "company": "Notion"
+        },
+        {
+          "url": "https://www.notion.com/help/upgrade-or-downgrade-your-plan",
+          "title": "Change a Notion plan",
+          "snippet": "Check how upgrades and downgrades affect workspace features and billing.",
+          "company": "Notion"
+        },
+        {
+          "url": "https://www.notion.com/help/billing",
+          "title": "Manage workspace billing",
+          "snippet": "Find invoices, update payment details and see how paid members affect costs.",
+          "company": "Notion"
+        }
+      ]
+    }
+  ]
+}

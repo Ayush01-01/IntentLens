@@ -1,0 +1,32 @@
+{
+  "q": "Stripe",
+  "role": "sales",
+  "source": "local",
+  "provider": "local",
+  "groups": [
+    {
+      "role": "sales",
+      "query": "Stripe pricing plans per user billing",
+      "results": [
+        {
+          "url": "https://stripe.com/billing/pricing",
+          "title": "Subscription billing pricing",
+          "snippet": "Explore billing fees and options for managing recurring revenue.",
+          "company": "Stripe"
+        },
+        {
+          "url": "https://stripe.com/pricing",
+          "title": "Stripe pricing and fees",
+          "snippet": "Compare transaction fees, payment methods and custom pricing options.",
+          "company": "Stripe"
+        },
+        {
+          "url": "https://stripe.com/connect/pricing",
+          "title": "Connect platform pricing",
+          "snippet": "Compare account and payout fees for platforms and marketplaces.",
+          "company": "Stripe"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "q": "GitHub",
+  "role": "standard",
+  "source": "local",
+  "provider": "local",
+  "groups": [
+    {
+      "role": "standard",
+      "query": "GitHub",
+      "results": [
+        {
+          "url": "https://github.com/",
+          "title": "GitHub",
+          "snippet": "Explore the platform for hosting repositories and collaborating on code.",
+          "company": "GitHub"
+        },
+        {
+          "url": "https://github.com/about",
+          "title": "About GitHub",
+          "snippet": "Learn about GitHub’s mission and the people behind the platform.",
+          "company": "GitHub"
+        },
+        {
+          "url": "https://docs.github.com/en/get-started/start-your-journey/what-is-github",
+          "title": "What is GitHub?",
+          "snippet": "Start with repositories, branches, commits and pull requests.",
+          "company": "GitHub"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "q": "Stripe",
+  "role": "security",
+  "source": "local",
+  "provider": "local",
+  "groups": [
+    {
+      "role": "security",
+      "query": "Stripe security incident disclosures trust compliance",
+      "results": [
+        {
+          "url": "https://docs.stripe.com/security",
+          "title": "Security at Stripe",
+          "snippet": "Review data protection, encryption and infrastructure security for payment processing.",
+          "company": "Stripe"
+        },
+        {
+          "url": "https://stripe.com/guides/pci-compliance",
+          "title": "PCI DSS compliance guide",
+          "snippet": "Understand payment card security requirements and how they affect merchants.",
+          "company": "Stripe"
+        },
+        {
+          "url": "https://stripe.com/legal/privacy-center",
+          "title": "Stripe Privacy Center",
+          "snippet": "Explore privacy policies and how Stripe handles personal data.",
+          "company": "Stripe"
+        }
+      ]
+    }
+  ]
+}

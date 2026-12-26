@@ -1,0 +1,32 @@
+{
+  "q": "GitHub",
+  "role": "sales",
+  "source": "local",
+  "provider": "local",
+  "groups": [
+    {
+      "role": "sales",
+      "query": "GitHub pricing plans per user billing",
+      "results": [
+        {
+          "url": "https://github.com/pricing",
+          "title": "GitHub plans and pricing",
+          "snippet": "Compare costs per user and included features for Free, Team and Enterprise.",
+          "company": "GitHub"
+        },
+        {
+          "url": "https://docs.github.com/en/get-started/learning-about-github/githubs-plans",
+          "title": "Choosing a GitHub plan",
+          "snippet": "Explore storage, Actions minutes and account features by plan.",
+          "company": "GitHub"
+        },
+        {
+          "url": "https://github.com/enterprise",
+          "title": "GitHub Enterprise",
+          "snippet": "Evaluate enterprise features and contact sales for a custom quote.",
+          "company": "GitHub"
+        }
+      ]
+    }
+  ]
+}

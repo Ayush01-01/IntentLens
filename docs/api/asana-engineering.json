@@ -1,0 +1,32 @@
+{
+  "q": "Asana",
+  "role": "engineering",
+  "source": "local",
+  "provider": "local",
+  "groups": [
+    {
+      "role": "engineering",
+      "query": "Asana API rate limits developer documentation",
+      "results": [
+        {
+          "url": "https://developers.asana.com/docs/rate-limits",
+          "title": "API rate limits",
+          "snippet": "Check request quotas, concurrency limits and how to respond to throttling.",
+          "company": "Asana"
+        },
+        {
+          "url": "https://developers.asana.com/docs/authentication",
+          "title": "API authentication",
+          "snippet": "Compare authorization options for scripts and third-party applications.",
+          "company": "Asana"
+        },
+        {
+          "url": "https://developers.asana.com/reference/rest-api-reference",
+          "title": "REST API reference",
+          "snippet": "Browse Asana resources and examples for tasks, workspaces and projects.",
+          "company": "Asana"
+        }
+      ]
+    }
+  ]
+}

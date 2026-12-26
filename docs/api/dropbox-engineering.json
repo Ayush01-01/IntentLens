@@ -1,0 +1,32 @@
+{
+  "q": "Dropbox",
+  "role": "engineering",
+  "source": "local",
+  "provider": "local",
+  "groups": [
+    {
+      "role": "engineering",
+      "query": "Dropbox API rate limits developer documentation",
+      "results": [
+        {
+          "url": "https://developers.dropbox.com/dbx-performance-guide",
+          "title": "API rate limits and performance",
+          "snippet": "Plan request throughput and handle throttling in file sync applications.",
+          "company": "Dropbox"
+        },
+        {
+          "url": "https://www.dropbox.com/developers/documentation/http/documentation",
+          "title": "HTTP API reference",
+          "snippet": "Explore endpoints and parameters for files, accounts and shared folders.",
+          "company": "Dropbox"
+        },
+        {
+          "url": "https://developers.dropbox.com/oauth-guide",
+          "title": "OAuth authentication guide",
+          "snippet": "Authorize Dropbox apps and work with tokens and scopes.",
+          "company": "Dropbox"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "q": "Vercel",
+  "role": "sales",
+  "source": "local",
+  "provider": "local",
+  "groups": [
+    {
+      "role": "sales",
+      "query": "Vercel pricing plans per user billing",
+      "results": [
+        {
+          "url": "https://vercel.com/pricing",
+          "title": "Vercel pricing and plans",
+          "snippet": "Compare Hobby, Pro and Enterprise, included usage and paid features.",
+          "company": "Vercel"
+        },
+        {
+          "url": "https://vercel.com/docs/pricing",
+          "title": "Usage and billing",
+          "snippet": "Understand how resource consumption affects project costs.",
+          "company": "Vercel"
+        },
+        {
+          "url": "https://vercel.com/enterprise",
+          "title": "Vercel Enterprise",
+          "snippet": "Explore enterprise services and request a custom sales quote.",
+          "company": "Vercel"
+        }
+      ]
+    }
+  ]
+}

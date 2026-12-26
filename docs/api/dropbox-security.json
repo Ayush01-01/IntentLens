@@ -1,0 +1,32 @@
+{
+  "q": "Dropbox",
+  "role": "security",
+  "source": "local",
+  "provider": "local",
+  "groups": [
+    {
+      "role": "security",
+      "query": "Dropbox security incident disclosures trust compliance",
+      "results": [
+        {
+          "url": "https://sign.dropbox.com/blog/a-recent-security-incident-involving-dropbox-sign",
+          "title": "Dropbox Sign security incident",
+          "snippet": "Read the incident notice and response from Dropbox Sign.",
+          "company": "Dropbox"
+        },
+        {
+          "url": "https://www.dropbox.com/business/trust/compliance",
+          "title": "Compliance resources",
+          "snippet": "Review certifications and compliance information for business accounts.",
+          "company": "Dropbox"
+        },
+        {
+          "url": "https://www.dropbox.com/security",
+          "title": "File storage security",
+          "snippet": "Learn how Dropbox protects stored data and shared files.",
+          "company": "Dropbox"
+        }
+      ]
+    }
+  ]
+}

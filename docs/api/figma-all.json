@@ -1,0 +1,80 @@
+{
+  "q": "Figma",
+  "role": "all",
+  "source": "local",
+  "provider": "local",
+  "groups": [
+    {
+      "role": "sales",
+      "query": "Figma pricing plans per user billing",
+      "results": [
+        {
+          "url": "https://www.figma.com/pricing/",
+          "title": "Figma plans and pricing",
+          "snippet": "Compare plan features and seat types for designers, developers and collaborators.",
+          "company": "Figma"
+        },
+        {
+          "url": "https://www.figma.com/enterprise/",
+          "title": "Enterprise plans",
+          "snippet": "Evaluate large-team features and organization-wide administration.",
+          "company": "Figma"
+        },
+        {
+          "url": "https://www.figma.com/contact/",
+          "title": "Contact Figma sales",
+          "snippet": "Request a demo or discuss seat estimates and a custom quote.",
+          "company": "Figma"
+        }
+      ]
+    },
+    {
+      "role": "security",
+      "query": "Figma security incident disclosures trust compliance",
+      "results": [
+        {
+          "url": "https://compliance.figma.com/",
+          "title": "Figma Trust Center",
+          "snippet": "Access security documentation, compliance reports and certifications.",
+          "company": "Figma"
+        },
+        {
+          "url": "https://www.figma.com/security/",
+          "title": "Security at Figma",
+          "snippet": "Explore controls for shared files, account access and organization data.",
+          "company": "Figma"
+        },
+        {
+          "url": "https://www.figma.com/legal/privacy/",
+          "title": "Privacy policy",
+          "snippet": "Review how Figma processes, stores and shares personal information.",
+          "company": "Figma"
+        }
+      ]
+    },
+    {
+      "role": "engineering",
+      "query": "Figma API rate limits developer documentation",
+      "results": [
+        {
+          "url": "https://developers.figma.com/docs/rest-api/rate-limits/",
+          "title": "REST API rate limits",
+          "snippet": "Check rate tiers, seat requirements and response headers for throttled requests.",
+          "company": "Figma"
+        },
+        {
+          "url": "https://developers.figma.com/docs/rest-api/authentication/",
+          "title": "REST API authentication",
+          "snippet": "Set up OAuth or a personal access token for developer integrations.",
+          "company": "Figma"
+        },
+        {
+          "url": "https://developers.figma.com/docs/rest-api/",
+          "title": "Figma REST API reference",
+          "snippet": "Learn how to access design files, comments and components programmatically.",
+          "company": "Figma"
+        }
+      ]
+    }
+  ]
+}

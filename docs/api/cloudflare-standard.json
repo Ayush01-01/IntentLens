@@ -1,0 +1,32 @@
+{
+  "q": "Cloudflare",
+  "role": "standard",
+  "source": "local",
+  "provider": "local",
+  "groups": [
+    {
+      "role": "standard",
+      "query": "Cloudflare",
+      "results": [
+        {
+          "url": "https://www.cloudflare.com/",
+          "title": "Cloudflare",
+          "snippet": "Explore the cloud network for websites, applications and infrastructure.",
+          "company": "Cloudflare"
+        },
+        {
+          "url": "https://www.cloudflare.com/about-overview/",
+          "title": "About Cloudflare",
+          "snippet": "Learn about Cloudflare’s mission and global operations.",
+          "company": "Cloudflare"
+        },
+        {
+          "url": "https://www.cloudflare.com/products/",
+          "title": "Product catalog",
+          "snippet": "Browse products for networking, performance and web delivery.",
+          "company": "Cloudflare"
+        }
+      ]
+    }
+  ]
+}

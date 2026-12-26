@@ -1,0 +1,32 @@
+{
+  "q": "Figma",
+  "role": "standard",
+  "source": "local",
+  "provider": "local",
+  "groups": [
+    {
+      "role": "standard",
+      "query": "Figma",
+      "results": [
+        {
+          "url": "https://www.figma.com/",
+          "title": "Figma",
+          "snippet": "Explore the collaborative design platform and product development tools.",
+          "company": "Figma"
+        },
+        {
+          "url": "https://www.figma.com/figjam/",
+          "title": "FigJam online whiteboard",
+          "snippet": "Discover shared spaces for brainstorming and planning.",
+          "company": "Figma"
+        },
+        {
+          "url": "https://www.figma.com/design/",
+          "title": "Figma Design",
+          "snippet": "Learn about design files, prototypes and real-time collaboration.",
+          "company": "Figma"
+        }
+      ]
+    }
+  ]
+}

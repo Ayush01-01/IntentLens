@@ -1,0 +1,32 @@
+{
+  "q": "Vercel",
+  "role": "engineering",
+  "source": "local",
+  "provider": "local",
+  "groups": [
+    {
+      "role": "engineering",
+      "query": "Vercel API rate limits developer documentation",
+      "results": [
+        {
+          "url": "https://vercel.com/docs/limits",
+          "title": "Platform and API limits",
+          "snippet": "Review deployment constraints, request limits and other resource quotas.",
+          "company": "Vercel"
+        },
+        {
+          "url": "https://vercel.com/docs/rest-api",
+          "title": "REST API reference",
+          "snippet": "Work with projects, teams and deployments over HTTP.",
+          "company": "Vercel"
+        },
+        {
+          "url": "https://vercel.com/docs/accounts/access-tokens",
+          "title": "Access token authentication",
+          "snippet": "Create and manage tokens for authorized API requests.",
+          "company": "Vercel"
+        }
+      ]
+    }
+  ]
+}

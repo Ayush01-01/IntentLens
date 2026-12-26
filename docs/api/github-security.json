@@ -1,0 +1,32 @@
+{
+  "q": "GitHub",
+  "role": "security",
+  "source": "local",
+  "provider": "local",
+  "groups": [
+    {
+      "role": "security",
+      "query": "GitHub security incident disclosures trust compliance",
+      "results": [
+        {
+          "url": "https://github.blog/news-insights/the-library/incident-report-inadvertent-private-repository-disclosure/",
+          "title": "Private repository incident report",
+          "snippet": "Read the historical disclosure about private repository data and GitHub’s response.",
+          "company": "GitHub"
+        },
+        {
+          "url": "https://github.com/trust-center",
+          "title": "GitHub Trust Center",
+          "snippet": "Find compliance reports, certifications and data protection resources.",
+          "company": "GitHub"
+        },
+        {
+          "url": "https://github.com/security",
+          "title": "GitHub platform security",
+          "snippet": "Review how GitHub protects repositories, organizations and developer accounts.",
+          "company": "GitHub"
+        }
+      ]
+    }
+  ]
+}

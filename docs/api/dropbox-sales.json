@@ -1,0 +1,32 @@
+{
+  "q": "Dropbox",
+  "role": "sales",
+  "source": "local",
+  "provider": "local",
+  "groups": [
+    {
+      "role": "sales",
+      "query": "Dropbox pricing plans per user billing",
+      "results": [
+        {
+          "url": "https://www.dropbox.com/plans",
+          "title": "Dropbox plans and pricing",
+          "snippet": "Compare storage, costs and features across individual and team subscriptions.",
+          "company": "Dropbox"
+        },
+        {
+          "url": "https://www.dropbox.com/enterprise",
+          "title": "Dropbox Enterprise",
+          "snippet": "Contact sales for an enterprise plan that fits your organization.",
+          "company": "Dropbox"
+        },
+        {
+          "url": "https://www.dropbox.com/business",
+          "title": "Dropbox for business",
+          "snippet": "Compare professional and business plans for teams.",
+          "company": "Dropbox"
+        }
+      ]
+    }
+  ]
+}

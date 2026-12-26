@@ -1,0 +1,32 @@
+{
+  "q": "Linear",
+  "role": "standard",
+  "source": "local",
+  "provider": "local",
+  "groups": [
+    {
+      "role": "standard",
+      "query": "Linear",
+      "results": [
+        {
+          "url": "https://linear.app/",
+          "title": "Linear",
+          "snippet": "Explore a product development platform for issues, projects and roadmaps.",
+          "company": "Linear"
+        },
+        {
+          "url": "https://linear.app/about",
+          "title": "About Linear",
+          "snippet": "Learn about the team and the product’s design philosophy.",
+          "company": "Linear"
+        },
+        {
+          "url": "https://linear.app/docs",
+          "title": "Linear user guide",
+          "snippet": "Set up workspaces, triage issues and plan cycles.",
+          "company": "Linear"
+        }
+      ]
+    }
+  ]
+}

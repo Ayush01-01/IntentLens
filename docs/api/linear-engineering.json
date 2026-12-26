@@ -1,0 +1,32 @@
+{
+  "q": "Linear",
+  "role": "engineering",
+  "source": "local",
+  "provider": "local",
+  "groups": [
+    {
+      "role": "engineering",
+      "query": "Linear API rate limits developer documentation",
+      "results": [
+        {
+          "url": "https://linear.app/developers/rate-limiting",
+          "title": "GraphQL API rate limits",
+          "snippet": "Compare request quotas and complexity points across authentication methods.",
+          "company": "Linear"
+        },
+        {
+          "url": "https://linear.app/developers/graphql",
+          "title": "GraphQL API introduction",
+          "snippet": "Set up a client and run your first queries and mutations.",
+          "company": "Linear"
+        },
+        {
+          "url": "https://linear.app/developers/oauth-2-0-authentication",
+          "title": "OAuth 2.0 authentication",
+          "snippet": "Register an app and manage authorization grants for users.",
+          "company": "Linear"
+        }
+      ]
+    }
+  ]
+}

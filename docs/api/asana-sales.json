@@ -1,0 +1,32 @@
+{
+  "q": "Asana",
+  "role": "sales",
+  "source": "local",
+  "provider": "local",
+  "groups": [
+    {
+      "role": "sales",
+      "query": "Asana pricing plans per user billing",
+      "results": [
+        {
+          "url": "https://asana.com/pricing",
+          "title": "Asana plans and pricing",
+          "snippet": "Compare costs per user and features for personal, team and enterprise work.",
+          "company": "Asana"
+        },
+        {
+          "url": "https://asana.com/sales",
+          "title": "Get a sales quote",
+          "snippet": "Talk to Asana about team size, implementation and pricing options.",
+          "company": "Asana"
+        },
+        {
+          "url": "https://asana.com/enterprise",
+          "title": "Asana Enterprise",
+          "snippet": "Review organization-wide capabilities and contact sales.",
+          "company": "Asana"
+        }
+      ]
+    }
+  ]
+}

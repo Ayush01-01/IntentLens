@@ -1,0 +1,32 @@
+{
+  "q": "Slack",
+  "role": "security",
+  "source": "local",
+  "provider": "local",
+  "groups": [
+    {
+      "role": "security",
+      "query": "Slack security incident disclosures trust compliance",
+      "results": [
+        {
+          "url": "https://slack.com/blog/news/slack-security-update",
+          "title": "Slack security incident report",
+          "snippet": "Read Slack’s account of the December 2022 incident and the steps taken in response.",
+          "company": "Slack"
+        },
+        {
+          "url": "https://slack.com/trust/compliance",
+          "title": "Compliance certifications",
+          "snippet": "Review SOC 2 reports, ISO certifications and industry-specific compliance resources.",
+          "company": "Slack"
+        },
+        {
+          "url": "https://slack.com/trust/security",
+          "title": "Enterprise security at Slack",
+          "snippet": "Explore encryption, access controls and safeguards for workspace data.",
+          "company": "Slack"
+        }
+      ]
+    }
+  ]
+}

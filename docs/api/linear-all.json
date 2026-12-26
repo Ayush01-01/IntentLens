@@ -1,0 +1,80 @@
+{
+  "q": "Linear",
+  "role": "all",
+  "source": "local",
+  "provider": "local",
+  "groups": [
+    {
+      "role": "sales",
+      "query": "Linear pricing plans per user billing",
+      "results": [
+        {
+          "url": "https://linear.app/pricing",
+          "title": "Linear pricing and plans",
+          "snippet": "Compare per-member costs and features across workspace tiers.",
+          "company": "Linear"
+        },
+        {
+          "url": "https://linear.app/docs/billing-and-plans",
+          "title": "Billing and subscriptions",
+          "snippet": "Learn about paid seats, workspace upgrades and invoice management.",
+          "company": "Linear"
+        },
+        {
+          "url": "https://linear.app/enterprise",
+          "title": "Linear Enterprise",
+          "snippet": "Review enterprise capabilities and request a sales conversation.",
+          "company": "Linear"
+        }
+      ]
+    },
+    {
+      "role": "security",
+      "query": "Linear security incident disclosures trust compliance",
+      "results": [
+        {
+          "url": "https://trust.linear.app/updates",
+          "title": "Security incident updates",
+          "snippet": "Read Linear’s trust updates, including its response to supplier incidents.",
+          "company": "Linear"
+        },
+        {
+          "url": "https://linear.app/security",
+          "title": "Security and compliance",
+          "snippet": "Check platform protections, audits and certifications.",
+          "company": "Linear"
+        },
+        {
+          "url": "https://linear.app/docs/security",
+          "title": "Workspace security controls",
+          "snippet": "Review workspace settings, identity management and administrative safeguards.",
+          "company": "Linear"
+        }
+      ]
+    },
+    {
+      "role": "engineering",
+      "query": "Linear API rate limits developer documentation",
+      "results": [
+        {
+          "url": "https://linear.app/developers/rate-limiting",
+          "title": "GraphQL API rate limits",
+          "snippet": "Compare request quotas and complexity points across authentication methods.",
+          "company": "Linear"
+        },
+        {
+          "url": "https://linear.app/developers/graphql",
+          "title": "GraphQL API introduction",
+          "snippet": "Set up a client and run your first queries and mutations.",
+          "company": "Linear"
+        },
+        {
+          "url": "https://linear.app/developers/oauth-2-0-authentication",
+          "title": "OAuth 2.0 authentication",
+          "snippet": "Register an app and manage authorization grants for users.",
+          "company": "Linear"
+        }
+      ]
+    }
+  ]
+}

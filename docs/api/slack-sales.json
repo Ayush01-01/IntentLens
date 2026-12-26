@@ -1,0 +1,32 @@
+{
+  "q": "Slack",
+  "role": "sales",
+  "source": "local",
+  "provider": "local",
+  "groups": [
+    {
+      "role": "sales",
+      "query": "Slack pricing plans per user billing",
+      "results": [
+        {
+          "url": "https://slack.com/pricing",
+          "title": "Slack pricing and plans",
+          "snippet": "Compare per-user pricing and features across Free, Pro, Business+ and Enterprise plans.",
+          "company": "Slack"
+        },
+        {
+          "url": "https://slack.com/pricing/paid-vs-free",
+          "title": "Free vs. paid plans",
+          "snippet": "See how message history, app integrations and support differ across tiers.",
+          "company": "Slack"
+        },
+        {
+          "url": "https://slack.com/help/articles/218915077-Slacks-Fair-Billing-Policy",
+          "title": "Fair billing policy",
+          "snippet": "Learn how active members, new seats and prorated credits affect your bill.",
+          "company": "Slack"
+        }
+      ]
+    }
+  ]
+}
