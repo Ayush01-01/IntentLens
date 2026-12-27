@@ -2,15 +2,16 @@
 
 import { useEffect, useRef, useState } from "react";
 import {
-  ArrowRight, Bookmark, Check, ChevronDown, Clock3, CodeXml, Columns3,
+  ArrowRight, ArrowUpRight, Bookmark, Check, ChevronDown, Clock3, CodeXml, Columns3,
   Copy, Database, Globe2, Grid2X2, History, List, LoaderCircle, Search, X,
 } from "lucide-react";
 import { profiles, roles } from "../lib/roles.mjs";
+import { rank } from "../lib/search.mjs";
 import Waves from "./Waves";
 import { Brand, Result, ResultGroup } from "./Result";
 import { ApiDialog, CompanyDialog, SourceDialog } from "./Dialogs";
 
-const local = { source: "local" };
+const automatic = { source: "auto" };
 const tabs = [["Search", Search], ["Saved", Bookmark], ["History", History]];
 
 function readList(name) {
@@ -40,18 +41,19 @@ export default function Workspace({ initial, companies, provider, browserSearch 
   const [mobileRole, setMobileRole] = useState("sales");
   const [saved, setSaved] = useState([]);
   const [history, setHistory] = useState([]);
-  const [connection, setConnection] = useState(local);
+  const [connection, setConnection] = useState(automatic);
   const [dialog, setDialog] = useState(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const [notice, setNotice] = useState("");
   const [submitted, setSubmitted] = useState(initial.q);
   const request = useRef(null);
+  const preferredView = useRef(null);
   const input = useRef(null);
   const timer = useRef(null);
   const close = () => setDialog(null);
   const openApi = role => setDialog({ name: "api", role });
-  const openSource = web => setDialog({ name: "source", web });
+  const openSource = () => setDialog({ name: "source" });
   const savedUrls = new Set(saved.map(item => item.url));
   const isLocal = connection.source === "local";
   const count = data.groups.reduce((n, g) => n + g.results.length, 0);
@@ -91,9 +93,40 @@ export default function Workspace({ initial, companies, provider, browserSearch 
     notify(savedUrls.has(item.url) ? "Removed from saved" : "Result saved");
   }
 
-  async function run(text, role = mode, config = connection, record = true) {
+  async function retrieve(q, role, config, signal, page = 1) {
+    if (browserSearch) return browserSearch({ q, role, ...config, signal, page });
+    const params = new URLSearchParams({ q, role, source: config.source, page });
+    const headers = config.key ? { "X-Provider": config.provider, "X-Provider-Key": config.key } : {};
+    const res = await fetch("/api/search?" + params, { headers, signal });
+    return res.json();
+  }
+
+  async function loadMore(group) {
+    const controller = request.current ??= new AbortController();
+    const result = await retrieve(data.q, group.role, automatic, controller.signal, (group.page || 0) + 1);
+    if (controller.signal.aborted) return;
+    const next = result.groups?.[0];
+    if (!next || next.error || next.provider === "local") throw new Error("Could not load more results.");
+    const results = rank([...group.results, ...next.results], data.q, group.role, true);
+    setData(current => ({
+      ...current, source: "auto", provider: "auto",
+      groups: current.groups.map(g => g.role === group.role
+        ? { ...next, featured: group.featured ?? next.featured, results }
+        : g),
+    }));
+    if (results.length === group.results.length) notify("No new links on this page");
+  }
+
+  function changeView(role) {
+    preferredView.current = role;
+    if (mode !== role) run(submitted, role, connection, false);
+  }
+
+  async function run(text, role, config = connection, record = true) {
     const q = text.trim().replace(/\s+/g, " ");
     if (!q) { input.current?.focus(); return; }
+    const company = companies.some(name => name.toLowerCase() === q.toLowerCase());
+    role ??= preferredView.current ?? (company || config.source === "local" ? "all" : "standard");
     request.current?.abort();
     const controller = new AbortController();
     request.current = controller;
@@ -105,16 +138,8 @@ export default function Workspace({ initial, companies, provider, browserSearch 
     setSubmitted(q);
     setMode(role);
     setConnection(config);
-    const params = new URLSearchParams({ q, role, source: config.source });
-    const headers = config.key ? { "X-Provider": config.provider, "X-Provider-Key": config.key } : {};
     try {
-      let result;
-      if (browserSearch) {
-        result = await browserSearch({ q, role, ...config, signal: controller.signal });
-      } else {
-        const res = await fetch("/api/search?" + params, { headers, signal: controller.signal });
-        result = await res.json();
-      }
+      const result = await retrieve(q, role, config, controller.signal);
       if (controller.signal.aborted) return;
       if (result.error || result.groups.every(group => group.error)) {
         setError(result.error || result.groups?.[0]?.error || "Search failed. Try again.");
@@ -134,6 +159,9 @@ export default function Workspace({ initial, companies, provider, browserSearch 
   }
 
   const message = notice && <output className="toast"><Check size={16} />{notice}</output>;
+  const external = <a className="external-search" target="_blank" rel="noreferrer"
+    href={"https://www.google.com/search?q=" + encodeURIComponent(submitted)}>
+    Search on Google <ArrowUpRight size={15} /></a>;
   const activeQuery = error || loading ? { q: submitted, source: connection.source, role: mode, groups: [] } : data;
 
   return <>
@@ -149,9 +177,10 @@ export default function Workspace({ initial, companies, provider, browserSearch 
           </button>)}
         </nav>
         <div className="tools">
-          <button className="source" title="Change search source" onClick={() => openSource(false)}>
+          <button className="source" title="Change search source" onClick={openSource}>
             {isLocal ? <Database size={16} /> : <Globe2 size={16} />}
-            {isLocal ? "Local index" : "Web search"}<ChevronDown size={14} />
+            {isLocal ? "Local index" : connection.source === "auto" ? "Web search" :
+              connection.provider === "tavily" ? "Tavily" : "Firecrawl"}<ChevronDown size={14} />
           </button>
           <button className="light api" onClick={() => openApi()}><CodeXml size={17} />API</button>
         </div>
@@ -166,7 +195,7 @@ export default function Workspace({ initial, companies, provider, browserSearch 
             <form className="search" role="search" onSubmit={e => { e.preventDefault(); run(draft); }}>
               <Search className="search-icon" size={22} strokeWidth={1.9} />
               <input ref={input} type="text" aria-label="Search a company or topic" autoComplete="off"
-                placeholder="Search a company or topic…" value={draft} maxLength={160}
+                placeholder={isLocal ? "Search the local index…" : "Search the web for anything…"} value={draft} maxLength={160}
                 onChange={e => setDraft(e.target.value)} />
               {draft && <button type="button" className="icon clear" aria-label="Clear search"
                 onClick={() => { setDraft(""); input.current.focus(); }}><X size={18} /></button>}
@@ -190,9 +219,9 @@ export default function Workspace({ initial, companies, provider, browserSearch 
             </div>
             <div className="view-tools">
               <div className="switch" aria-label="Result view">
-                <button aria-pressed={mode === "all"} onClick={() => mode !== "all" && run(submitted, "all", connection, false)}>
+                <button aria-pressed={mode === "all"} onClick={() => changeView("all")}>
                   <Columns3 size={16} />By role</button>
-                <button aria-pressed={mode === "standard"} onClick={() => mode !== "standard" && run(submitted, "standard", connection, false)}>
+                <button aria-pressed={mode === "standard"} onClick={() => changeView("standard")}>
                   <List size={17} />Standard</button>
               </div>
               <button className="light json" title="Copy JSON" aria-label="Copy JSON" disabled={loading || Boolean(error)}
@@ -204,10 +233,11 @@ export default function Workspace({ initial, companies, provider, browserSearch 
           </div> : error || (!count && !data.groups.some(g => g.error)) ?
             <div className="empty" role="status">
               <Search size={28} /><h2>{error ? "Search unavailable" : "No matching pages"}</h2>
-              <p>{error || (isLocal ? "Try a company in the local index or connect web search for other topics." : "Try another company or a broader query.")}</p>
-              <div className="actions">{error && <button className="light" onClick={() => run(submitted)}>Retry</button>}
-                {isLocal && <button className="light" onClick={() => setDialog({ name: "companies" })}>Browse companies</button>}
-                <button className="primary" onClick={() => openSource(true)}>{isLocal ? "Connect web search" : "Search source"}</button>
+              <p>{error || (isLocal ? "This topic is outside the local index." : "Try fewer words or check the spelling.")}</p>
+              <div className="actions">{error && <button className="light" onClick={() => run(submitted, mode)}>Retry</button>}
+                {isLocal ? <button className="primary" onClick={() => run(submitted, "standard", automatic)}>Search the web</button>
+                  : <>{mode === "all" && <button className="light" onClick={() => changeView("standard")}>Try Standard</button>}
+                    {external}</>}
               </div>
             </div> :
             <>
@@ -217,8 +247,11 @@ export default function Workspace({ initial, companies, provider, browserSearch 
               </div>}
               <div className={"columns " + (mode === "standard" ? "single" : "show-" + mobileRole)}>
                 {data.groups.map(group => <ResultGroup key={group.role} group={group} saved={savedUrls}
-                  toggle={toggle} inspect={() => openApi(group.role)} retry={() => run(submitted)} />)}
+                  toggle={toggle} inspect={() => openApi(group.role)} retry={() => run(submitted, mode)}
+                  loadMore={connection.source === "auto" && (group.hasNext || group.page == null && !group.error)
+                    ? () => loadMore(group) : null} />)}
               </div>
+              {!isLocal && <div className="more-sources">{external}</div>}
             </>}
         </div>
       </> : <section className="wrap content library">
@@ -242,10 +275,10 @@ export default function Workspace({ initial, companies, provider, browserSearch 
     {dialog?.name === "api" && <ApiDialog data={activeQuery} connection={connection} selected={dialog.role} close={close}
       staticSite={Boolean(browserSearch)} company={matched}
       copy={copy} message={message} />}
-    {dialog?.name === "companies" && <CompanyDialog companies={companies} select={name => run(name, "all", local)} close={close} />}
-    {dialog?.name === "source" && <SourceDialog connection={connection} configured={provider} startWeb={dialog.web}
+    {dialog?.name === "companies" && <CompanyDialog companies={companies} select={name => run(name, "all")} close={close} />}
+    {dialog?.name === "source" && <SourceDialog connection={connection} configured={provider}
       staticSite={Boolean(browserSearch)}
-      close={close} apply={config => run(draft.trim() || submitted, mode, config)} />}
+      close={close} apply={config => run(draft.trim() || submitted, undefined, config)} />}
     {!dialog && message}
   </>;
 }

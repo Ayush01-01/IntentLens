@@ -112,7 +112,12 @@ h1 em { font: italic 400 1.11em/1 "Instrument Serif", Georgia, serif; letter-spa
 .history svg:last-child { margin-left: auto; }
 .empty, .no-group { display: flex; flex-direction: column; align-items: center; color: var(--muted); gap: 12px; padding: 65px 20px; text-align: center; }
 .empty h2 { color: var(--ink); letter-spacing: -.035em; }
-.empty .actions { margin-top: 6px; }
+.empty .actions { margin-top: 6px; justify-content: center; align-items: center; }
+.pagination { text-align: center; border-top: 1px solid #ebebed; padding: 18px; }
+.pagination p { color: var(--muted); font-size: 14px; margin-bottom: 10px; }
+.more-sources { display: flex; justify-content: center; margin-top: 22px; }
+.external-search { display: inline-flex; align-items: center; gap: 4px; color: var(--muted); font-size: 14px; text-decoration: none; }
+.external-search:hover { color: var(--deep); text-decoration: underline; }
 .skeleton { min-height: 330px; background: linear-gradient(90deg,#fff,#eee,#fff); background-size: 220% 100%; animation: sweep 1.5s infinite; }
 .spin { animation: spin 1s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }

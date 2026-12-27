@@ -63,3 +63,66 @@ test("one role runs one Firecrawl search and reads its web results", async t => 
   assert.equal(mock.mock.callCount(), 1);
   assert.equal((await resp.json()).groups[0].results[0].snippet, "Request quota");
 });
+
+test("web search passes the full query, paginates beyond three and omits credentials", async t => {
+  const q = "tea & coffee + मिठाई";
+  const requests = [];
+  t.mock.method(globalThis, "fetch", async (url, options) => {
+    const target = new URL(url);
+    requests.push([target.origin, target.searchParams.get("q"), target.searchParams.get("page"),
+      options.credentials, options.headers]);
+    const start = target.searchParams.get("page") === "1" ? 0 : 9;
+    return Response.json({ hasNext: start === 0, results: [
+      ...Array.from({ length: 10 }, (_, i) => ({ title: "Tea " + (start + i),
+        url: "https://example.com/" + (start + i) + "?utm_medium=ads", description: "Samples" })),
+      { title: "Unverified", url: "https://generated.test/", source: "generated" },
+      { title: "Invalid", url: "javascript:void(0)" }, null, { title: 123, url: "https://invalid.test/" },
+    ] });
+  });
+  const pages = [];
+  for (const page of ["1", "2"]) {
+    const response = await handleSearch({ q, role: "standard", source: "auto", page },
+      { provider: "tavily", key: "private" });
+    assert.equal(response.status, 200);
+    const [group] = (await response.json()).groups;
+    assert.equal(group.results.length, 10);
+    assert.equal(group.hasNext, page === "1");
+    assert.equal(group.page, Number(page));
+    pages.push(...group.results);
+  }
+  assert.deepEqual(requests, ["1","2"].map(n => ["https://puri.li", q, n, "omit", undefined]));
+  assert.equal(rank(pages, q, "standard", true).length, 19);
+  for (const page of ["0","-2","1.2","NaN"]) {
+    assert.equal((await handleSearch({ q, source: "auto", page })).status, 400);
+  }
+});
+
+test("role searches expand any topic and only feature exact company matches", async t => {
+  t.mock.method(globalThis, "fetch", async url => Response.json({ hasNext: false, results: [
+    { title: new URL(url).searchParams.get("q"), url: "https://example.com/article" },
+  ] }));
+  const { groups } = await search({ q: "Slack vs Teams", source: "auto" });
+  assert.deepEqual(groups.map(g => g.results[0].title), [
+    "Slack vs Teams pricing", "Slack vs Teams security", "Slack vs Teams API rate limits",
+  ]);
+  assert.deepEqual(groups.map(g => g.results.length), [1, 1, 1]);
+  const exact = await search({ q: "Slack", source: "auto", role: "engineering" });
+  assert.equal(exact.groups[0].results.length, 4);
+  assert.match(exact.groups[0].results[0].title, /limit/i);
+});
+
+test("first page failure labels fallback sources and subsequent failures allow retry", async t => {
+  const mock = t.mock.method(globalThis, "fetch", async url => url.startsWith("https://puri.li/")
+    ? new Response(null, { status: 503 })
+    : Response.json({ pages: [{ key: "Green_tea", title: "Green tea", description: "Tea leaves" }] }));
+  const params = { source: "auto", role: "standard", q: "green tea" };
+  const [group] = (await search(params)).groups;
+  assert.equal(group.provider, "wikipedia");
+  assert.equal(group.results[0].url, "https://en.wikipedia.org/wiki/Green_tea");
+  assert.equal(group.hasNext, false);
+  assert.equal((await handleSearch({ ...params, page: 2 })).status, 502);
+  const [offline] = (await search({ ...params, q: "Slack" })).groups;
+  assert.equal(offline.provider, "local");
+  assert.equal(offline.results.length, 3);
+  assert.equal(mock.mock.callCount(), 4);
+});

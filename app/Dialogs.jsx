@@ -24,7 +24,7 @@ export function Dialog({ title, close, children }) {
 }
 
 export function CompanyDialog({ companies, select, close }) {
-  return <Dialog title="Search the local index" close={close}>
+  return <Dialog title="Featured companies" close={close}>
     <p>Choose a company to compare its pages across all three roles.</p>
     <div className="company-grid">
       {companies.map(name => <button className="light" key={name} onClick={() => select(name)}>
@@ -34,25 +34,29 @@ export function CompanyDialog({ companies, select, close }) {
   </Dialog>;
 }
 
-export function SourceDialog({ connection, configured, apply, close, startWeb, staticSite }) {
-  const [source, setSource] = useState(startWeb ? "web" : connection.source);
+export function SourceDialog({ connection, configured, apply, close, staticSite }) {
+  const [source, setSource] = useState(connection.source);
   const [provider, setProvider] = useState(connection.provider || configured || "tavily");
   const [key, setKey] = useState(connection.key || "");
   const serverKey = configured === provider;
-  const ready = source === "local" || serverKey || key.trim();
+  const ready = source !== "web" || serverKey || key.trim();
   function submit(event) {
     event.preventDefault();
-    if (ready) apply(source === "local" ? { source } : { source, provider, key: key.trim() });
+    if (ready) apply(source === "web" ? { source, provider, key: key.trim() } : { source });
   }
   return <Dialog title="Search source" close={close}>
     <form onSubmit={submit}>
       <div className="choices">
+        <button type="button" aria-pressed={source === "auto"} onClick={() => setSource("auto")}>
+          <Globe2 size={21} /><span><b>Web search</b><small>Search any topic with Purili. Wikipedia is the backup. No key needed.</small></span>
+          {source === "auto" && <Check size={18} />}
+        </button>
         <button type="button" aria-pressed={source === "local"} onClick={() => setSource("local")}>
           <Database size={21} /><span><b>Local index</b><small>120 pages from 10 companies. Works offline.</small></span>
           {source === "local" && <Check size={18} />}
         </button>
         <button type="button" aria-pressed={source === "web"} onClick={() => setSource("web")}>
-          <Globe2 size={21} /><span><b>Web search</b><small>Search any company or topic using a provider.</small></span>
+          <CodeXml size={21} /><span><b>Custom provider</b><small>Use a Tavily or Firecrawl API key.</small></span>
           {source === "web" && <Check size={18} />}
         </button>
       </div>
@@ -65,7 +69,7 @@ export function SourceDialog({ connection, configured, apply, close, startWeb, s
         {serverKey ? <p>A server key is connected.</p> : <>
           <label>API key<input type="password" autoComplete="off" value={key}
             required onChange={e => setKey(e.target.value)} placeholder={provider === "tavily" ? "tvly-…" : "fc-…"} /></label>
-          <small>This key stays in memory until refresh or switching to local.{" "}
+          <small>This key stays in memory until refresh or switching sources.{" "}
             {staticSite ? "Your browser sends queries and the key directly to your chosen provider." : "The server forwards queries to your provider."}{" "}
             <a target="_blank" rel="noreferrer" href={provider === "tavily" ? "https://app.tavily.com/" : "https://www.firecrawl.dev/app/api-keys"}>Get a key</a>
           </small>
@@ -90,7 +94,7 @@ export function ApiDialog({ data, connection, selected, close, copy, message, st
   const groups = role === "all" ? roles : [role];
   const output = data.groups.filter(group => groups.includes(group.role));
   return <Dialog title="Search API" close={close}>
-    <p>{!staticSite ? "Use this GET endpoint to return up to three ranked links per role as JSON."
+    <p>{!staticSite ? "Use this GET endpoint to retrieve ranked links as JSON. For automatic web search, add &page=2 to fetch the next page."
       : hasSnapshot ? "Download the ranked results for this company as a static JSON file."
       : "Copy the current results below. Direct JSON links are available for exact company names in the local index."}</p>
     <div className="fields">
@@ -101,7 +105,7 @@ export function ApiDialog({ data, connection, selected, close, copy, message, st
         </select>
       </label>
       <div className="query-preview">
-        {groups.map(id => <div key={id}><b>{profiles[id].name}</b><span>{queryFor(data.q, id)}</span></div>)}
+        {groups.map(id => <div key={id}><b>{profiles[id].name}</b><span>{output.find(g => g.role === id)?.query || queryFor(data.q, id, data.source)}</span></div>)}
       </div>
       {(!staticSite || hasSnapshot) && <div className="code"><CodeXml size={18} /><code>{request}</code></div>}
       {usesHeader && <small>Replace YOUR_API_KEY with your provider key when calling the API.</small>}

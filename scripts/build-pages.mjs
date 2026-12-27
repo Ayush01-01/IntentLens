@@ -1,4 +1,5 @@
 import { build } from "esbuild";
+import { createHash } from "node:crypto";
 import { cp, mkdir, readFile, writeFile } from "node:fs/promises";
 import { companies, search } from "../lib/search.mjs";
 import { roles } from "../lib/roles.mjs";
@@ -41,6 +42,7 @@ for (const q of companies) {
   }
 }
 await writeFile("docs/.nojekyll", "");
+const version = async file => createHash("sha256").update(await readFile("docs/" + file)).digest("hex").slice(0, 12);
 await writeFile("docs/index.html", `<!doctype html>
 <html lang="en">
   <head>
@@ -49,9 +51,9 @@ await writeFile("docs/index.html", `<!doctype html>
     <meta name="description" content="Compare sales, security and engineering sources for a single search.">
     <title>IntentLens · Role-based search</title>
     <link rel="icon" href="./icon.png">
-    <link rel="stylesheet" href="./intentlens.css">
+    <link rel="stylesheet" href="./intentlens.css?v=${await version("intentlens.css")}">
     <link rel="license" href="./licenses.txt">
-    <script type="module" src="./intentlens.js"></script>
+    <script type="module" src="./intentlens.js?v=${await version("intentlens.js")}"></script>
   </head>
   <body>
     <div id="root"></div>
