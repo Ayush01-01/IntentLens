@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Check, CodeXml, Copy, FileText, Link2, LoaderCircle, TextSearch } from "lucide-react";
 import { Dialog } from "./Dialogs";
+import { runWorker } from "./worker-client.mjs";
 import { MAX_CHARS, MAX_QUESTION, pageUrl, readPage } from "../lib/page-source.mjs";
 
 const sampleQuestion = "How many uploads are allowed per minute?";
@@ -27,23 +28,6 @@ function suggestedQuestion(item, query) {
   return item.title.slice(0, MAX_QUESTION);
 }
 
-function analyze(text, question, signal) {
-  return new Promise((resolve, reject) => {
-    const worker = new Worker("./passage-worker.js?v=1");
-    const abort = () => { worker.terminate(); reject(signal.reason); };
-    signal.addEventListener("abort", abort, { once: true });
-    function finish({ result, error }) {
-      signal.removeEventListener("abort", abort);
-      worker.terminate();
-      if (error) reject(new Error(error));
-      else resolve(result);
-    }
-    worker.onmessage = event => finish(event.data);
-    worker.onerror = () => finish({ error: "Couldn’t load the tokenizer. Refresh the page and try again." });
-    worker.postMessage({ text, question });
-  });
-}
-
 function Match({ result, text, copy }) {
   const [show, setShow] = useState(false);
   const { tokens, passage, start, end } = result;
@@ -54,8 +38,8 @@ function Match({ result, text, copy }) {
     <div className="token-summary">
       <div><strong>{tokens.source.toLocaleString()}</strong> source tokens</div>
       <span aria-hidden="true">→</span>
-      <div><strong>{tokens.passage.toLocaleString()}</strong> returned</div>
-      <b className={tokens.targetMet ? "met" : ""}>{percentage}% saved</b>
+      <div><strong>{tokens.passage.toLocaleString()}</strong> used</div>
+      <b className={tokens.targetMet ? "met" : ""}>{tokens.saved.toLocaleString()} saved ({percentage}%)</b>
     </div>
     <div className="token-meter" aria-hidden="true"><i style={{ width: (100 - percentage) + "%" }} /></div>
     <small>Source text vs. passage · cl100k_base · {tokens.targetMet ? "70% goal met" : "Below 70% savings"}</small>
@@ -73,7 +57,7 @@ function Match({ result, text, copy }) {
   </div>;
 }
 
-export default function PassageDialog({ item, query, close, copy, message }) {
+export default function PassageDialog({ item, query, close, copy, message, onMatch }) {
   const [mode, setMode] = useState(item ? "url" : "text");
   const [url, setUrl] = useState(item?.url || "");
   const [text, setText] = useState("");
@@ -111,8 +95,9 @@ export default function PassageDialog({ item, query, close, copy, message }) {
       }
       signal.throwIfAborted();
       setBusy("Finding passage…");
-      const passage = await analyze(document.text, question, signal);
+      const passage = await runWorker({ text: document.text, question }, signal);
       if (signal.aborted) return;
+      if (passage.matched) onMatch(passage.tokens);
       const source = mode === "url" ? "reader" : text === sampleText ? "example" : "text";
       setOutput({ text: document.text, result: { source, url: document.url, ...passage } });
     } catch (err) {
@@ -158,7 +143,8 @@ export default function PassageDialog({ item, query, close, copy, message }) {
           <button onClick={() => { clear(); setMode("text"); }}>Paste text</button>}</p>}
         {output && (output.result.matched
           ? <Match result={output.result} text={output.text} copy={copy} />
-          : <p className="reader-error">No matching passage found. Try words from the page or another source.</p>)}
+          : <p className="reader-error">No matching passage found in {output.result.inputTokens.toLocaleString()} source tokens.
+            No savings counted. Try words from the page or another source.</p>)}
       </div>
     </div>
     {message}

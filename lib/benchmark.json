@@ -1,0 +1,330 @@
+{
+  "measuredAt": "2026-12-27T06:42:58.783Z",
+  "method": "Count the reader text once per question. Check the top passage for the expected phrase ignoring case, Markdown emphasis and separators. Credit no savings for misses in withFallback. Exclude questions and JSON metadata from passage counts.",
+  "pages": [
+    {
+      "name": "GitHub",
+      "url": "https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api",
+      "cases": [
+        {
+          "question": "How many unauthenticated REST requests can I make per hour?",
+          "expected": "60 requests per hour",
+          "present": true,
+          "retained": true,
+          "source": 2987,
+          "returned": 15,
+          "targetMet": true
+        },
+        {
+          "question": "How many Git LFS objects are processed in a batch by default?",
+          "expected": "100 Git LFS objects",
+          "present": true,
+          "retained": true,
+          "source": 2987,
+          "returned": 21,
+          "targetMet": true
+        },
+        {
+          "question": "How many concurrent requests are allowed?",
+          "expected": "100 concurrent requests",
+          "present": true,
+          "retained": true,
+          "source": 2987,
+          "returned": 11,
+          "targetMet": true
+        },
+        {
+          "question": "How many points per minute are allowed for REST API endpoints?",
+          "expected": "900 points per minute",
+          "present": true,
+          "retained": true,
+          "source": 2987,
+          "returned": 35,
+          "targetMet": true
+        }
+      ],
+      "totals": {
+        "encoding": "cl100k_base",
+        "source": 11948,
+        "passage": 82,
+        "saved": 11866,
+        "savedPercent": 99.3,
+        "targetMet": true,
+        "questions": 4,
+        "retained": 4,
+        "passed": 4,
+        "withFallback": {
+          "encoding": "cl100k_base",
+          "source": 11948,
+          "passage": 82,
+          "saved": 11866,
+          "savedPercent": 99.3,
+          "targetMet": true
+        }
+      }
+    },
+    {
+      "name": "Slack",
+      "url": "https://docs.slack.dev/apis/web-api/rate-limits/",
+      "cases": [
+        {
+          "question": "What is the minimum number of requests per minute for a Tier 2 method?",
+          "expected": "Tier 2 | 20+ per minute",
+          "present": true,
+          "retained": true,
+          "source": 2707,
+          "returned": 34,
+          "targetMet": true
+        },
+        {
+          "question": "How many Events API deliveries are allowed per app per workspace in an hour?",
+          "expected": "30,000 deliveries",
+          "present": true,
+          "retained": true,
+          "source": 2707,
+          "returned": 27,
+          "targetMet": true
+        },
+        {
+          "question": "What is the Web API Tier 4 limit per minute?",
+          "expected": "Tier 4 | 100+ per minute",
+          "present": true,
+          "retained": true,
+          "source": 2707,
+          "returned": 30,
+          "targetMet": true
+        },
+        {
+          "question": "How many incoming webhooks can I send per second?",
+          "expected": "Incoming webhooks | 1 per second",
+          "present": true,
+          "retained": true,
+          "source": 2707,
+          "returned": 17,
+          "targetMet": true
+        }
+      ],
+      "totals": {
+        "encoding": "cl100k_base",
+        "source": 10828,
+        "passage": 108,
+        "saved": 10720,
+        "savedPercent": 99,
+        "targetMet": true,
+        "questions": 4,
+        "retained": 4,
+        "passed": 4,
+        "withFallback": {
+          "encoding": "cl100k_base",
+          "source": 10828,
+          "passage": 108,
+          "saved": 10720,
+          "savedPercent": 99,
+          "targetMet": true
+        }
+      }
+    },
+    {
+      "name": "Notion",
+      "url": "https://developers.notion.com/reference/request-limits",
+      "cases": [
+        {
+          "question": "What is the per-connection request limit on the Enterprise plan?",
+          "expected": "Enterprise | 600 requests per minute",
+          "present": true,
+          "retained": true,
+          "source": 4509,
+          "returned": 31,
+          "targetMet": true
+        },
+        {
+          "question": "How long can an email address be?",
+          "expected": "Any email | 200 characters",
+          "present": true,
+          "retained": true,
+          "source": 4509,
+          "returned": 10,
+          "targetMet": true
+        },
+        {
+          "question": "How many characters can a phone number have?",
+          "expected": "Any phone number | 200 characters",
+          "present": true,
+          "retained": true,
+          "source": 4509,
+          "returned": 11,
+          "targetMet": true
+        },
+        {
+          "question": "What is the maximum payload size in block elements?",
+          "expected": "1000 block elements",
+          "present": true,
+          "retained": true,
+          "source": 4509,
+          "returned": 56,
+          "targetMet": true
+        }
+      ],
+      "totals": {
+        "encoding": "cl100k_base",
+        "source": 18036,
+        "passage": 108,
+        "saved": 17928,
+        "savedPercent": 99.4,
+        "targetMet": true,
+        "questions": 4,
+        "retained": 4,
+        "passed": 4,
+        "withFallback": {
+          "encoding": "cl100k_base",
+          "source": 18036,
+          "passage": 108,
+          "saved": 17928,
+          "savedPercent": 99.4,
+          "targetMet": true
+        }
+      }
+    },
+    {
+      "name": "Linear",
+      "url": "https://linear.app/developers/rate-limiting",
+      "cases": [
+        {
+          "question": "How many requests per hour can I make using an API key?",
+          "expected": "2,500 requests per hour",
+          "present": true,
+          "retained": true,
+          "source": 2186,
+          "returned": 20,
+          "targetMet": true
+        },
+        {
+          "question": "How many complexity points are allowed per hour for unauthenticated requests?",
+          "expected": "100,000 points per hour",
+          "present": true,
+          "retained": true,
+          "source": 2186,
+          "returned": 15,
+          "targetMet": true
+        },
+        {
+          "question": "How many unauthenticated requests are allowed per hour?",
+          "expected": "600 requests per hour",
+          "present": true,
+          "retained": true,
+          "source": 2186,
+          "returned": 17,
+          "targetMet": true
+        },
+        {
+          "question": "What algorithm do the rate limiters use?",
+          "expected": "leaky bucket",
+          "present": true,
+          "retained": true,
+          "source": 2186,
+          "returned": 46,
+          "targetMet": true
+        }
+      ],
+      "totals": {
+        "encoding": "cl100k_base",
+        "source": 8744,
+        "passage": 98,
+        "saved": 8646,
+        "savedPercent": 98.9,
+        "targetMet": true,
+        "questions": 4,
+        "retained": 4,
+        "passed": 4,
+        "withFallback": {
+          "encoding": "cl100k_base",
+          "source": 8744,
+          "passage": 98,
+          "saved": 8646,
+          "savedPercent": 98.9,
+          "targetMet": true
+        }
+      }
+    },
+    {
+      "name": "Asana",
+      "url": "https://developers.asana.com/docs/rate-limits",
+      "cases": [
+        {
+          "question": "How many search API calls can I make per minute?",
+          "expected": "60 requests per minute",
+          "present": true,
+          "retained": true,
+          "source": 2779,
+          "returned": 19,
+          "targetMet": true
+        },
+        {
+          "question": "How many concurrent GET requests can I send?",
+          "expected": "GET | 50",
+          "present": true,
+          "retained": true,
+          "source": 2779,
+          "returned": 19,
+          "targetMet": true
+        },
+        {
+          "question": "How many requests per minute are allowed on a paid domain?",
+          "expected": "Paid | 1,500",
+          "present": true,
+          "retained": true,
+          "source": 2779,
+          "returned": 8,
+          "targetMet": true
+        },
+        {
+          "question": "How many concurrent export jobs are allowed per user?",
+          "expected": "5 concurrent jobs per user",
+          "present": true,
+          "retained": false,
+          "source": 2779,
+          "returned": 46,
+          "targetMet": true
+        }
+      ],
+      "totals": {
+        "encoding": "cl100k_base",
+        "source": 11116,
+        "passage": 92,
+        "saved": 11024,
+        "savedPercent": 99.2,
+        "targetMet": true,
+        "questions": 4,
+        "retained": 3,
+        "passed": 3,
+        "withFallback": {
+          "encoding": "cl100k_base",
+          "source": 11116,
+          "passage": 2825,
+          "saved": 8291,
+          "savedPercent": 74.6,
+          "targetMet": true
+        }
+      }
+    }
+  ],
+  "totals": {
+    "encoding": "cl100k_base",
+    "source": 60672,
+    "passage": 488,
+    "saved": 60184,
+    "savedPercent": 99.2,
+    "targetMet": true,
+    "questions": 20,
+    "retained": 19,
+    "passed": 19,
+    "withFallback": {
+      "encoding": "cl100k_base",
+      "source": 60672,
+      "passage": 3221,
+      "saved": 57451,
+      "savedPercent": 94.7,
+      "targetMet": true
+    }
+  }
+}

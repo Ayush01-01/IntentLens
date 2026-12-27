@@ -9,6 +9,7 @@
     "dev": "next dev --webpack",
     "build": "next build --webpack",
     "build:pages": "node scripts/build-pages.mjs",
+    "benchmark": "node scripts/benchmark.mjs",
     "start": "next start",
     "test": "node --test test/*.test.mjs"
   },

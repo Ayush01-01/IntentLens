@@ -26,6 +26,7 @@ await build({
 await cp("public/brands", "docs/brands", { recursive: true });
 await cp("app/icon.png", "docs/icon.png");
 await cp("public/passage-worker.js", "docs/passage-worker.js");
+await cp("lib/benchmark.json", "docs/api/benchmark.json");
 await cp("node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2", "docs/dm-sans.woff2");
 await cp("node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2", "docs/instrument-serif.woff2");
 const packages = ["@fontsource-variable/dm-sans", "@fontsource/instrument-serif", "lucide-react", "react", "react-dom", "scheduler", "gpt-tokenizer"];

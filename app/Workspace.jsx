@@ -11,6 +11,7 @@ import Waves from "./Waves";
 import { Brand, Result, ResultGroup } from "./Result";
 import { ApiDialog, CompanyDialog, SourceDialog } from "./Dialogs";
 import PassageDialog from "./PassageDialog";
+import { TokenUsage, BenchmarkDialog, usePassageUsage } from "./TokenUsage";
 
 const automatic = { source: "auto" };
 const tabs = [["Search", Search], ["Saved", Bookmark], ["History", History]];
@@ -44,6 +45,7 @@ export default function Workspace({ initial, companies, provider, browserSearch 
   const [history, setHistory] = useState([]);
   const [connection, setConnection] = useState(automatic);
   const [dialog, setDialog] = useState(null);
+  const usage = usePassageUsage();
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const [notice, setNotice] = useState("");
@@ -52,7 +54,12 @@ export default function Workspace({ initial, companies, provider, browserSearch 
   const preferredView = useRef(null);
   const input = useRef(null);
   const timer = useRef(null);
-  const close = () => setDialog(null);
+  const close = () => {
+    if (window.location.hash === "#benchmark") {
+      window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search);
+    }
+    setDialog(null);
+  };
   const openApi = role => setDialog({ name: "api", role });
   const openSource = () => setDialog({ name: "source" });
   const openPassage = item => setDialog({ name: "passage", item });
@@ -61,6 +68,16 @@ export default function Workspace({ initial, companies, provider, browserSearch 
   const count = data.groups.reduce((n, g) => n + g.results.length, 0);
   const matched = companies.find(name => name.toLowerCase() === submitted.toLowerCase());
   const examples = companies.filter(name => name !== matched).slice(0, 4);
+
+  useEffect(() => {
+    const syncHash = () => {
+      if (window.location.hash === "#benchmark") setDialog({ name: "benchmark" });
+      else setDialog(current => current?.name === "benchmark" ? null : current);
+    };
+    syncHash();
+    window.addEventListener("hashchange", syncHash);
+    return () => window.removeEventListener("hashchange", syncHash);
+  }, []);
 
   useEffect(() => {
     const sync = () => { setSaved(readList("saved")); setHistory(readList("history")); };
@@ -234,6 +251,7 @@ export default function Workspace({ initial, companies, provider, browserSearch 
                 onClick={() => copy(JSON.stringify(data, null, 2))}><Copy size={16} /><span>Copy JSON</span></button>
             </div>
           </div>
+          <TokenUsage data={loading || error ? null : data} usage={usage} openPassage={openPassage} />
           {loading ? <div className="columns" aria-busy="true">
             {(mode === "all" ? roles : ["standard"]).map(role => <div key={role} className="skeleton" />)}
           </div> : error || (!count && !data.groups.some(g => g.error)) ?
@@ -279,7 +297,8 @@ export default function Workspace({ initial, companies, provider, browserSearch 
         </div>}
       </section>}
     </main>
-    {dialog?.name === "passage" && <PassageDialog item={dialog.item}
+    {dialog?.name === "benchmark" && <BenchmarkDialog close={close} />}
+    {dialog?.name === "passage" && <PassageDialog item={dialog.item} onMatch={usage.record}
       query={tab === "Search" && !matched ? submitted : ""} close={close} copy={copy} message={message} />}
     {dialog?.name === "api" && <ApiDialog data={activeQuery} connection={connection} selected={dialog.role} close={close}
       staticSite={Boolean(browserSearch)} company={matched}
