@@ -76,3 +76,20 @@ The response includes the original query and a `groups` array. Each group contai
 For `source=web` only, use a server key or send the headers `X-Provider` (tavily or firecrawl) and `X-Provider-Key`. The API dialog generates the corresponding cURL command with a placeholder for session keys.
 
 Built with Next.js and React. Fonts are DM Sans and Instrument Serif via Fontsource. Interface icons come from Lucide. Brand marks use [SVG Logos](https://github.com/gilbarbara/logos) and [Simple Icons](https://simpleicons.org/) via Iconify.
+
+## Hack the Flame benchmark
+
+IntentLens includes a standalone loopback HTTP adapter for the [Flame benchmark](https://hack.produck.dev/flame/benchmark/). It uses the existing search implementation and public page reader, exposing the benchmark's `agent-search/1` contract without changing the Next.js or GitHub Pages UI.
+
+Using Bash and Node.js 22.12+:
+
+```bash
+curl -fsSL https://hack.produck.dev/flame/run-benchmark.sh -o run-benchmark.sh
+ENGINE_CMD="node scripts/flame-engine.mjs --port 8787" PORT=8787 QUERY="Slack" MODE=check bash run-benchmark.sh
+```
+
+The local smoke check makes no practice or final leaderboard submission. Run the adapter tests with `node --test test/flame.test.mjs`. For the exact tokenizer and full app tests, install the dependencies with `npm ci`, then run `npm test`. The adapter falls back to a byte-based token estimate if the tokenizer cannot load.
+
+The engine supports three JSON POST routes: `/find` ranks public or explicitly supplied source search results; `/inspect` returns stable, query-ranked section and table IDs; `/open` returns the selected slice. Supplied account cookies are used only on the matching source login origin and never forwarded to a public reader. It reports inaccessible pages and instruction-like content as warnings. This first adapter does not automatically fill login forms, execute client-side pages, or guarantee retrieval from every document type. The benchmark score depends on actual provider coverage and page accessibility.
+
+For a scored practice run, use the official script with your actual participant name, team name and contact email, following the official benchmark guide. Use `MODE=final` only after reviewing practice results: the event permits one non-void final per team/IP.
