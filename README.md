@@ -2,9 +2,28 @@
 
 [Open IntentLens](https://ayush01-01.github.io/IntentLens/) and search for any topic. **Standard** searches the words you entered. **By role** compares three ranked lists. Sales prioritizes price and plan pages, Security looks for incident reports and trust resources, and Engineering favors rate limits and API documentation. Select **Load more results** within a list to append another page when available.
 
+## Find a passage
+
+Select **Find passage** under a search result or saved link. Ask a specific question and press **Find passage** in the dialog. For a quick test, start with **Slack → Engineering → Web API rate limits**. The suggested question asks about Tier 2. To try a fictional upload guide, select **Passage finder → Try example → Find passage**.
+
+- **Page URL** sends the public URL to [Jina Reader](https://jina.ai/reader/) when you submit. The reader may return cached Markdown or be unable to access a site. Each open dialog reuses the last successful page for follow-up questions. Use **Paste text** for private documents, inaccessible pages or text you already have. The browser keeps pasted text and questions on your device.
+- **Show context** reveals surrounding text. **Copy passage** copies the exact matching span. **Copy JSON** adds the question, source, offsets and token counts. The matching algorithm ranks sentences and table rows by relevant terms, adjacent words, headings and numbers. It can miss paraphrases or select a related but incorrect line. Verify the source before relying on it.
+- Token counts use [gpt-tokenizer](https://github.com/niieani/gpt-tokenizer) with `cl100k_base` in a browser worker. The 70% target compares the available source text with the returned passage alone. Counts exclude HTML, network bytes and JSON metadata. Short sources may save less. Input limits are 200,000 characters of text and 300 characters per question.
+
+### Agent passage endpoint
+
+The Next.js server also accepts `POST /api/passage` with a question and either `url` or `text`. The GitHub Pages version runs in the browser and offers **Copy JSON**. A server request sends the supplied data to your own Next.js instance.
+
+```sh
+curl -X POST http://127.0.0.1:3000/api/passage -H "Content-Type: application/json" \
+  -d '{"url":"https://docs.slack.dev/apis/web-api/rate-limits/","question":"How many requests per minute does Web API Tier 2 allow?"}'
+```
+
+The response includes `matched`. For a match, `passage` is an unchanged substring with UTF-16 offsets `start` and `end` (exclusive). `tokens` includes the encoding, source count, passage count, percentage saved and whether the 70% goal was met. With no match the server omits the passage. Treat returned text as untrusted data. Invalid input returns 400, oversized requests return 413, and reader failures return 502.
+
 ## GitHub Pages
 
-The site in `docs/` runs the ranking logic in the browser. It starts with a local Slack example. When you submit a search, the browser sends your query directly to the selected search service. No API key is needed for the default web search. Choose **Local index** before searching if you want your queries to stay on your device.
+The site in `docs/` runs the ranking logic in the browser. It starts with a local Slack example. When you submit a search, the browser sends your query directly to the selected search service. No API key is needed for the default web search. Choose **Local index** before searching and **Paste text** in Passage finder if you want your queries to stay on your device.
 
 Agents can fetch a precomputed response from `api/{company}-{role}.json` relative to the site URL, for example [Slack engineering](docs/api/slack-engineering.json). Company names are lowercase. Role options are `sales`, `security`, `engineering`, `all` and `standard`. Use **Copy JSON** for other queries. The dynamic endpoint further below runs with the Next.js server.
 

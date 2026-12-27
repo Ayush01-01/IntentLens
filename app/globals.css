@@ -225,6 +225,48 @@ dialog::backdrop { background: #17172052; backdrop-filter: blur(4px); }
   .json span { display: none; }
   .nav nav { gap: 14px; }
 }
+/* Passage finder */
+.passage-launch { height: 37px; font-size: 13px; padding: 0 12px; }
+.passage-launch svg { color: var(--deep); }
+.result a { padding-bottom: 8px; }
+.find-passage { color: var(--accent, var(--deep)); min-height: 32px; font-size: 13px; gap: 6px; margin: 0 0 12px; }
+.find-passage:hover, .sample:hover, .passage-heading button:hover { text-decoration: underline; }
+dialog:has(.passage-form) { width: min(625px, 94%); max-height: 92dvh; }
+.passage-modes, .passage-heading, .token-summary { display: flex; align-items: center; gap: 10px; justify-content: space-between; flex-wrap: wrap; }
+.passage-modes { margin-top: 18px; }
+.sample, .passage-heading button, .reader-error button { font-size: 13px; color: var(--deep); }
+.passage-form .fields { grid-template-columns: minmax(0, 1fr); }
+.passage-form textarea { display: block; resize: vertical; width: 100%; max-height: 36vh; min-height: 78px; background: white; color: var(--ink); border: 1px solid #d6d6d8; padding: 11px; border-radius: 9px; margin-top: 6px; }
+.passage-form textarea:focus-visible { outline: 3px solid #f58b5c; outline-offset: 3px; }
+.passage-form input, .passage-form textarea { font: 400 15px/1.4 "DM Sans Variable", sans-serif; }
+.passage-form .fields small { margin-top: 8px; }
+.passage-form a svg { display: inline; }
+.match, .reader-error { margin-top: 20px; padding-top: 17px; border-top: 1px solid var(--line); }
+.token-summary { justify-content: flex-start; font-size: 14px; color: var(--muted); }
+.token-summary strong { font-size: 19px; color: var(--ink); letter-spacing: -.03em; }
+.token-summary b { margin-left: auto; background: #f3f3f4; border-radius: 6px; padding: 4px 9px; font-size: 13px; }
+.token-summary .met { background: #e1f8ef; color: #0a7154; }
+.token-meter { background: #eeefef; height: 7px; border-radius: 10px; overflow: hidden; margin: 10px 0 7px; }
+.token-meter i { display: block; min-width: 2px; height: 100%; background: var(--orange); }
+.passage-heading { margin-top: 18px; }
+.match blockquote { margin: 9px 0; padding: 13px 16px; white-space: pre-wrap; line-height: 1.55; overflow-wrap: anywhere; border-radius: 4px 10px 10px 4px; border-left: 3px solid var(--orange); background: #fff8f3; color: var(--muted); }
+.match mark { background: #ffe7d2; color: var(--ink); }
+.match .actions { margin-top: 15px; }
+@media (max-width: 990px) {
+  .passage-launch span { display: none; }
+  .passage-launch { padding-inline: 10px; }
+}
+@media (max-width: 550px) {
+  .view-tools .json span { display: none; }
+  .view-tools { gap: 5px; }
+  .passage-form input, .passage-form textarea { font-size: 16px; }
+  .passage-form .actions { justify-content: stretch; }
+  .passage-form .actions button { flex: 1; font-size: 13px; padding-inline: 7px; gap: 5px; }
+  .passage-modes { gap: 6px; }
+  .passage-modes .switch button { padding-inline: 7px; }
+  .token-summary { gap: 7px; font-size: 13px; }
+  .token-summary b { margin: 0; }
+}
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }

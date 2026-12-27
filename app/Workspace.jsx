@@ -3,13 +3,14 @@
 import { useEffect, useRef, useState } from "react";
 import {
   ArrowRight, ArrowUpRight, Bookmark, Check, ChevronDown, Clock3, CodeXml, Columns3,
-  Copy, Database, Globe2, Grid2X2, History, List, LoaderCircle, Search, X,
+  Copy, Database, Globe2, Grid2X2, History, List, LoaderCircle, Search, TextSearch, X,
 } from "lucide-react";
 import { profiles, roles } from "../lib/roles.mjs";
 import { rank } from "../lib/search.mjs";
 import Waves from "./Waves";
 import { Brand, Result, ResultGroup } from "./Result";
 import { ApiDialog, CompanyDialog, SourceDialog } from "./Dialogs";
+import PassageDialog from "./PassageDialog";
 
 const automatic = { source: "auto" };
 const tabs = [["Search", Search], ["Saved", Bookmark], ["History", History]];
@@ -54,6 +55,7 @@ export default function Workspace({ initial, companies, provider, browserSearch 
   const close = () => setDialog(null);
   const openApi = role => setDialog({ name: "api", role });
   const openSource = () => setDialog({ name: "source" });
+  const openPassage = item => setDialog({ name: "passage", item });
   const savedUrls = new Set(saved.map(item => item.url));
   const isLocal = connection.source === "local";
   const count = data.groups.reduce((n, g) => n + g.results.length, 0);
@@ -224,6 +226,10 @@ export default function Workspace({ initial, companies, provider, browserSearch 
                 <button aria-pressed={mode === "standard"} onClick={() => changeView("standard")}>
                   <List size={17} />Standard</button>
               </div>
+              <button className="light passage-launch" onClick={() => openPassage()}
+                title="Find a passage in a URL or pasted text" aria-label="Passage finder">
+                <TextSearch size={17} /><span>Passage finder</span>
+              </button>
               <button className="light json" title="Copy JSON" aria-label="Copy JSON" disabled={loading || Boolean(error)}
                 onClick={() => copy(JSON.stringify(data, null, 2))}><Copy size={16} /><span>Copy JSON</span></button>
             </div>
@@ -247,6 +253,7 @@ export default function Workspace({ initial, companies, provider, browserSearch 
               </div>}
               <div className={"columns " + (mode === "standard" ? "single" : "show-" + mobileRole)}>
                 {data.groups.map(group => <ResultGroup key={group.role} group={group} saved={savedUrls}
+                  findPassage={openPassage}
                   toggle={toggle} inspect={() => openApi(group.role)} retry={() => run(submitted, mode)}
                   loadMore={connection.source === "auto" && (group.hasNext || group.page == null && !group.error)
                     ? () => loadMore(group) : null} />)}
@@ -261,7 +268,7 @@ export default function Workspace({ initial, companies, provider, browserSearch 
           }}>Clear history</button>}
         </div>
         {tab === "Saved" && saved.length ? <div className="saved-list">
-          {saved.map(item => <Result key={item.url} item={item} saved toggle={toggle} />)}
+          {saved.map(item => <Result key={item.url} item={item} saved toggle={toggle} findPassage={openPassage} />)}
         </div> : tab === "History" && history.length ? <div className="history">
           {history.map(q => <button key={q} onClick={() => run(q)}><Clock3 size={18} />{q}<ArrowRight size={17} /></button>)}
         </div> : <div className="empty">
@@ -272,6 +279,8 @@ export default function Workspace({ initial, companies, provider, browserSearch 
         </div>}
       </section>}
     </main>
+    {dialog?.name === "passage" && <PassageDialog item={dialog.item}
+      query={tab === "Search" && !matched ? submitted : ""} close={close} copy={copy} message={message} />}
     {dialog?.name === "api" && <ApiDialog data={activeQuery} connection={connection} selected={dialog.role} close={close}
       staticSite={Boolean(browserSearch)} company={matched}
       copy={copy} message={message} />}
